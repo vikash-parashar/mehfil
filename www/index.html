@@ -6,9 +6,9 @@
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);box-sizing:border-box}</style>
 </head>
 <body>
-<title>देसी ताश</title>
+<title>महफ़िल</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Rozha+One&display=swap">
+<style>@font-face{font-family:'Rozha One';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/rozha-one-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}@font-face{font-family:'Rozha One';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/rozha-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212}@font-face{font-family:'Mukta';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/mukta-devanagari-400-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}@font-face{font-family:'Mukta';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/mukta-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212}@font-face{font-family:'Mukta';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/mukta-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}@font-face{font-family:'Mukta';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/mukta-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212}@font-face{font-family:'Mukta';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/mukta-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}@font-face{font-family:'Mukta';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/mukta-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212}</style>
 <style>
 /* Layout: one-screen card table. Header strip, felt table with 3 computer seats around a centre trick, player's hand fanned along the bottom. Single dark look by choice. */
 :root{
@@ -32,7 +32,7 @@ html,body{height:100%}
 body{background:var(--ink);color:var(--text);font-family:var(--ui);font-size:15px;line-height:1.35;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--sarson);outline-offset:2px}
-.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+.app{height:100%;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-block:8px;gap:8px;max-width:760px;margin-inline:auto}
 
@@ -96,7 +96,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #status{min-height:22px;text-align:center;font-weight:600;color:var(--sarson)}
 .meinfo{display:flex;justify-content:center;gap:12px;font-size:13px;color:var(--mute);flex-wrap:wrap}
 .meinfo b{color:var(--text)}
-.meinfo.turn b:first-child{color:var(--sarson)}
+.meinfo.turn b{color:var(--sarson)}
 .hand{display:flex;justify-content:center;min-height:calc(var(--ch) + 14px);align-items:flex-end;--g:12;min-width:0}
 .hand .card{margin-left:min(4px,calc((100% - var(--n,13)*var(--cw))/var(--g)));transition:transform .12s}
 .hand .card:first-child{margin-left:0}
@@ -117,6 +117,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes hit{25%{translate:-5px 0}50%{translate:5px 0}75%{translate:-3px 0}}
 .bubble{position:fixed;z-index:41;background:var(--paper);color:var(--kala);font-weight:800;font-size:13px;padding:4px 10px;border-radius:12px;pointer-events:none;transform:translate(-50%,-100%);white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.4)}
 @media (prefers-reduced-motion:reduce){.toss{transition:none}.hit{animation:none}}
+
+/* अवतार, ब्रांड और सेटिंग */
+.av{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px var(--paper),0 2px 6px rgba(0,0,0,.4);background:var(--felt-hi)}
+.av svg,.av img{width:100%;height:100%;display:block;object-fit:cover}
+.seat.turn .av,.meinfo.turn .av{box-shadow:0 0 0 3px var(--sarson)}
+.seat .bk{width:22px;height:30px;font-size:12px}
+.meinfo{align-items:center}
+.meinfo .av{width:34px;height:34px}
+.brand{display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand svg{width:32px;height:32px;display:block}
+.brand h1{margin-right:0}
+.big-logo{display:flex;justify-content:center}
+.big-logo svg{width:92px;height:92px}
+.avgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.avgrid button{background:none;border:2px solid transparent;border-radius:12px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--text);min-width:0}
+.avgrid button[aria-pressed="true"]{border-color:var(--sarson);background:rgba(233,184,36,.14)}
+.avgrid .av{width:46px;height:46px}
+.field{display:flex;flex-direction:column;gap:4px;text-align:left;font-size:13px;color:var(--mute)}
+.field input{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--felt);color:var(--text);min-width:0}
+
+@media (max-width:480px){.tray span{display:none}.tray button{width:34px;height:34px;font-size:18px}.center{min-height:calc(var(--ch)*2.1)}.seat{padding:2px}}
+@media (max-height:680px){.av{width:36px;height:36px}.hand{min-height:calc(var(--ch) + 12px)}#status{min-height:18px}}
 
 /* panels */
 .ov{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(6,22,21,.72);border-radius:18px;padding:10px;overflow:auto}
@@ -140,19 +162,20 @@ td:first-child,th:first-child{text-align:left}
 <div class="app">
   <div>
     <div class="bar">
-      <h1>देसी ताश</h1>
+      <div class="brand"><span id="logo"></span><h1>महफ़िल</h1></div>
       <span class="chip">तरफ <b id="trumpChip">♠ हुक्म</b></span>
       <span class="chip">बाजी <b id="targetChip">–</b></span>
       <button class="ghost" id="deckBtn" type="button">पत्ते: सफ़ेद</button>
+      <button class="ghost" id="setBtn" type="button">सेटिंग</button>
       <button class="ghost" id="scoreBtn" type="button">अंक देखें</button>
     </div>
     <div class="dari" style="margin-top:8px"></div>
   </div>
 
   <main class="table" id="table">
-    <div class="seat" id="s2"><div><div class="nm">फौजी</div><div id="st2">–</div></div><div class="bk" id="bk2">0</div></div>
-    <div class="seat" id="s3"><div class="nm">सरपंच</div><div class="bk" id="bk3">0</div><div id="st3">–</div></div>
-    <div class="seat" id="s1"><div class="nm">ताऊ</div><div class="bk" id="bk1">0</div><div id="st1">–</div></div>
+    <div class="seat" id="s2"><div class="av" id="av2"></div><div><div class="nm">–</div><div id="st2">–</div></div><div class="bk" id="bk2">0</div></div>
+    <div class="seat" id="s3"><div class="av" id="av3"></div><div class="nm">–</div><div class="bk" id="bk3">0</div><div id="st3">–</div></div>
+    <div class="seat" id="s1"><div class="av" id="av1"></div><div class="nm">–</div><div class="bk" id="bk1">0</div><div id="st1">–</div></div>
     <div class="center" id="center">
       <div class="slot p0" id="sl0"></div><div class="slot p1" id="sl1"></div>
       <div class="slot p2" id="sl2"></div><div class="slot p3" id="sl3"></div>
@@ -164,7 +187,7 @@ td:first-child,th:first-child{text-align:left}
 
   <div class="me">
     <div id="status" aria-live="polite"></div>
-    <div class="meinfo" id="meinfo"><b>आप</b><span id="st0">–</span></div>
+    <div class="meinfo" id="meinfo"><span class="av" id="av0"></span><b id="nm0">आप</b><span id="st0">–</span></div>
     <div class="tray" id="tray"></div>
     <div class="hand" id="hand"></div>
   </div>
@@ -173,7 +196,7 @@ td:first-child,th:first-child{text-align:left}
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const NAMES=['आप','ताऊ','फौजी','सरपंच'];           // seats run anticlockwise: you, right, top, left
+const NAMES=['आप','चौधरी','फौजी','किसान'];           // seats run anticlockwise: you, right, top, left
 const SUITS=['S','H','C','D'];
 const SYM={S:'♠',H:'♥',C:'♣',D:'♦'}, SNAME={S:'हुक्म',H:'पान',C:'चिड़ी',D:'ईंट'};
 const RL={11:'J',12:'Q',13:'K',14:'A'};
@@ -376,7 +399,7 @@ async function playRound(){
     else if(th[ct]>=7){tWins[ct]++;head=nm(ct)+' ने काट पूरी की';}
     else{tWins[1-ct]++;head=nm(ct)+' की काट फेल';}
     renderSeats();
-    const v=await choose(`<h2>${head}</h2><p>काट ${NAMES[caller]} की थी · तरफ ${SYM[trump]} ${SNAME[trump]}</p><table><tr><th>जोड़ी</th><th>हाथ</th><th>दौर जीते</th><th>बाजी चढ़ाई</th></tr><tr><td>आप + फौजी</td><td>${th[0]}</td><td>${tWins[0]}</td><td>${tBaazi[0]}</td></tr><tr><td>ताऊ + सरपंच</td><td>${th[1]}</td><td>${tWins[1]}</td><td>${tBaazi[1]}</td></tr></table><div class="btns"><button class="btn" data-v="1" type="button">अगला दौर बाँटो</button><button class="btn alt" data-v="x" type="button">खेल बदलो</button></div>`);
+    const v=await choose(`<h2>${head}</h2><p>काट ${NAMES[caller]} की थी · तरफ ${SYM[trump]} ${SNAME[trump]}</p><table><tr><th>जोड़ी</th><th>हाथ</th><th>दौर जीते</th><th>बाजी चढ़ाई</th></tr><tr><td>${NAMES[0]} + ${NAMES[2]}</td><td>${th[0]}</td><td>${tWins[0]}</td><td>${tBaazi[0]}</td></tr><tr><td>${NAMES[1]} + ${NAMES[3]}</td><td>${th[1]}</td><td>${tWins[1]}</td><td>${tBaazi[1]}</td></tr></table><div class="btns"><button class="btn" data-v="1" type="button">अगला दौर बाँटो</button><button class="btn alt" data-v="x" type="button">खेल बदलो</button></div>`);
     const lt=th[0]===th[1]?-1:(th[0]<th[1]?0:1);      // कम हाथ वाली जोड़ी अगली बार बाँटेगी
     for(let i=1;i<=4;i++){const p=(dealer+i)%4;if(lt<0||p%2===lt){dealer=p;break;}}
     return v==='x';
@@ -392,7 +415,7 @@ async function playRound(){
   else{
     const hi=Math.max(...scores),lo=Math.min(...scores);
     const win=NAMES.filter((_,p)=>tri?pts[p]>=0:scores[p]===hi).join(', '),lose=NAMES.filter((_,p)=>tri?pts[p]<0:scores[p]===lo).join(', ');
-    await choose(`<h2>${target} की बाजी ${win==='आप'?'आपने जीती':win+' ने जीती'}</h2><p>${tri?'एक ही दौर में तीनों को माइनस लगी, बाजी यहीं खत्म। हारे: ':'सबसे कम हाथ (हार): '}${lose}</p>${tbl}<div class="btns"><button class="btn" data-v="1" type="button">नई बाजी</button></div>`);
+    await choose(`<h2>${target} की बाजी ${win===NAMES[0]?'आपने जीती':win+' ने जीती'}</h2><p>${tri?'एक ही दौर में तीनों को माइनस लगी, बाजी यहीं खत्म। हारे: ':'सबसे कम हाथ (हार): '}${lose}</p>${tbl}<div class="btns"><button class="btn" data-v="1" type="button">नई बाजी</button></div>`);
   }
   const lo=Math.min(...scores);                 // अगली बार वही बाँटेगा जिसका स्कोर सबसे कम है
   for(let i=1;i<=4;i++){const p=(dealer+i)%4;if(scores[p]===lo){dealer=p;break;}}
@@ -402,7 +425,8 @@ async function playRound(){
 async function main(){
   for(;;){
     scores=[0,0,0,0];history=[];hands=null;bids=null;made=null;trump='S';caller=-1;renderSeats();renderHand();say('');
-    if(!greeted){greeted=true;await choose(`<h2>राम राम जी!</h2><p>देसी ताश की बैठक में स्वागत है। पत्ते तैयार हैं, चौकड़ी जमाओ।</p><div class="btns"><button class="btn" data-v="1" type="button">खेल शुरू करो</button></div>`);}
+    if(!greeted){greeted=true;await choose(`<div class="big-logo">${LOGO}</div><h2>राम राम जी!</h2><p>महफ़िल में स्वागत है। पत्ते तैयार हैं, चौकड़ी जमाओ।</p><div class="btns"><button class="btn" data-v="1" type="button">खेल शुरू करो</button></div>`);}
+    if(!prof.saved)await openSettings(true);
     mode=await choose(`<h2>कौन सा खेल?</h2><p>माइनस में हुक्म ही तरफ रहती है। काट बोल में तरफ बोली जाती है।</p><div class="btns"><button class="btn" data-v="minus" type="button">माइनस (हुक्म तरफ)</button><button class="btn" data-v="solo" type="button">काट बोल (अकेले-अकेले)</button><button class="btn" data-v="team" type="button">काट बोल (जोड़ी)</button></div>`);
     tWins=[0,0];tBaazi=[0,0];th=[0,0];renderSeats();
     for(;;){
@@ -456,13 +480,69 @@ $('scoreBtn').addEventListener('click',()=>{
   $('panel2').innerHTML=`<h2>अंक तालिका</h2><p>${target} की बाजी · कोष्ठक में बने/बोली</p><div class="scroll"><table>${head}${rows||'<tr><td colspan="5">अभी कोई दौर पूरा नहीं हुआ</td></tr>'}${tot}</table></div><div class="btns"><button class="btn" id="closeScore" type="button">बंद करो</button></div>`;
   $('ov2').hidden=false;$('closeScore').focus();
 });
-$('ov2').addEventListener('click',e=>{if(e.target.id==='closeScore'||e.target===$('ov2'))$('ov2').hidden=true;});
+$('ov2').addEventListener('click',e=>{if(lockOv2)return;if(e.target.id==='closeScore'||e.target===$('ov2'))$('ov2').hidden=true;});
 
 const DECKS=[['white','सफ़ेद'],['gold','गोल्डन'],['night','काले'],['neel','नीले']];let deckI=0;
 function setDeck(i){deckI=i%DECKS.length;document.body.dataset.deck=DECKS[deckI][0];$('deckBtn').textContent='पत्ते: '+DECKS[deckI][1];
   try{localStorage.setItem('tashDeck',deckI);}catch(e){}}
 try{setDeck(+localStorage.getItem('tashDeck')||0);}catch(e){setDeck(0);}
 $('deckBtn').addEventListener('click',()=>setDeck(deckI+1));
+
+/* ---------- ब्रांड निशान, देसी अवतार और खिलाड़ी की सेटिंग ---------- */
+const LOGO='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(-7 50 50)"><rect x="21" y="9" width="58" height="82" rx="9" fill="#f6efdc" stroke="#cdbf9b" stroke-width="1.5"/><path d="M50 36c-9 10-21 16-21 28c0 7 5 12 12 12c3 0 6-1 8-4c-1 6-3 9-6 12h14c-3-3-5-6-6-12c2 3 5 4 8 4c7 0 12-5 12-12c0-12-12-18-21-28z" fill="#1b1b1f"/><path d="M31 44c-4-15 6-24 19-24s23 9 19 24c-10-7-28-7-38 0z" fill="#bf2f27"/><path d="M35 36c9-6 21-6 30 0M39 28c7-4 15-4 22 0" stroke="#e9b824" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M68 36c6 3 8 11 6 20l-6-3z" fill="#bf2f27"/></g></svg>';
+const SKIN='#c98d62',SKD='#a86f48',HAIR='#22180f';
+function face(o){
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="100" height="100" fill="${o.bg}"/><path d="M14 100c0-21 15-31 36-31s36 10 36 31z" fill="${o.cloth}"/>${o.body||''}<rect x="44" y="58" width="12" height="14" rx="4" fill="${SKD}"/><ellipse cx="33" cy="47" rx="3" ry="5" fill="${SKD}"/><ellipse cx="67" cy="47" rx="3" ry="5" fill="${SKD}"/><ellipse cx="50" cy="45" rx="17" ry="20" fill="${SKIN}"/>${o.under||''}<circle cx="43" cy="45" r="2" fill="${HAIR}"/><circle cx="57" cy="45" r="2" fill="${HAIR}"/><path d="M39 40q4-3 8 0M53 40q4-3 8 0" stroke="${HAIR}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M50 46v6h-3" stroke="${SKD}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M44 58q6 4 12 0" stroke="#7a3b2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>${o.mo||''}${o.head||''}</svg>`;
+}
+const moBig=c=>`<path d="M50 54c-4-4-10-4-14 1c-2 2-5 2-6-1c0 6 5 8 10 6c4-1 7-3 10-3c3 0 6 2 10 3c5 2 10 0 10-6c-1 3-4 3-6 1c-4-5-10-5-14-1z" fill="${c}"/>`;
+const moTrim=c=>`<path d="M41 55q9-6 18 0q-9 3-18 0z" fill="${c}"/>`;
+const pagdi=(c,f)=>`<path d="M30 38c-5-20 8-28 20-28s25 8 20 28c-10-7-30-7-40 0z" fill="${c}"/><path d="M33 31c10-8 24-8 34 0M37 22c8-6 18-6 26 0" stroke="${f}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M68 31c6 4 8 14 5 24l-5-3z" fill="${c}"/>`;
+const AV={
+  chaudhary:{n:'चौधरी',svg:face({bg:'#bf2f27',cloth:'#efe8d6',body:'<path d="M50 72v28" stroke="#cfc6ad" stroke-width="2"/>',mo:moBig('#f1ece0'),head:pagdi('#f6f1e4','#cfc6ad')})},
+  fauji:{n:'फौजी',svg:face({bg:'#d8c79a',cloth:'#55682f',body:'<path d="M39 71l11 9l11-9" stroke="#3c4a20" stroke-width="3" fill="none"/><rect x="17" y="77" width="15" height="5" rx="2" fill="#3c4a20" transform="rotate(-20 24 79)"/><rect x="68" y="77" width="15" height="5" rx="2" fill="#3c4a20" transform="rotate(20 76 79)"/>',mo:moTrim(HAIR),head:'<path d="M30 37c-3-17 8-24 21-24c14 0 23 6 21 19c-12-5-28-3-42 5z" fill="#4b5d2a"/><circle cx="41" cy="24" r="4" fill="#e9b824"/>'})},
+  kisan:{n:'किसान',svg:face({bg:'#5d8f3a',cloth:'#f1e6c8',body:'<path d="M60 71l15 7l-4 22h-13z" fill="#d9482b"/><path d="M62 78l11 5M61 86l11 4" stroke="#f6e3c0" stroke-width="1.5"/>',under:`<path d="M34 51c2 16 30 16 32 0c-4 7-28 7-32 0z" fill="${HAIR}" opacity=".25"/>`,mo:moTrim(HAIR),head:pagdi('#d9482b','#f6e3c0')})},
+  doctor:{n:'डॉक्टर',svg:face({bg:'#8fd0c8',cloth:'#f7f7f2',body:'<path d="M50 100l-11-29l11 9l11-9z" fill="#2a8f8a"/><path d="M39 71c-3 14 4 21 11 21s14-7 11-21" stroke="#33414f" stroke-width="2.5" fill="none"/><circle cx="50" cy="92" r="3.5" fill="#9aa7b3"/>',head:`<path d="M32 43c-4-21 8-28 18-28s22 7 18 28c-3-9-7-13-18-13s-15 4-18 13z" fill="${HAIR}"/><g stroke="#1c2b3a" stroke-width="1.8" fill="rgba(255,255,255,.28)"><circle cx="43" cy="45" r="5.5"/><circle cx="57" cy="45" r="5.5"/><path d="M48.5 45h3"/></g>`})},
+  engineer:{n:'इंजीनियर',svg:face({bg:'#c9d6e6',cloth:'#3f6fb5',body:'<path d="M39 71l11 10l11-10" stroke="#f4efe2" stroke-width="3" fill="none"/>',mo:moTrim(HAIR),head:'<path d="M30 37c0-16 9-23 20-23s20 7 20 23z" fill="#f2b705"/><rect x="26" y="35" width="48" height="5" rx="2.5" fill="#d99a00"/><rect x="47.5" y="13" width="5" height="23" rx="2" fill="#d99a00"/>'})},
+  student:{n:'स्टूडेंट',svg:face({bg:'#f2d58a',cloth:'#e76f51',body:'<path d="M29 75l4 25M71 75l-4 25" stroke="#264653" stroke-width="5" stroke-linecap="round"/>',head:`<path d="M32 44c-5-22 8-30 18-30c12 0 23 8 18 30c-2-8-5-12-9-14c-8 4-19 4-24 2c-1 3-2 7-3 12z" fill="${HAIR}"/>`})}
+};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let prof={name:'',av:'student',photo:'',saved:false},lockOv2=false;
+try{const j=JSON.parse(localStorage.getItem('mehfilProfile')||'null');if(j&&AV[j.av])prof=Object.assign(prof,j);}catch(e){}
+function applyProfile(){
+  NAMES[0]=prof.name?esc(prof.name):'आप';
+  const bots=Object.keys(AV).filter(k=>k!==prof.av).slice(0,3);          // कंप्यूटर खिलाड़ी वो किरदार लेते हैं जो आपने नहीं चुना
+  bots.forEach((k,i)=>{const p=i+1;NAMES[p]=AV[k].n;$('s'+p).querySelector('.nm').textContent=AV[k].n;$('av'+p).innerHTML=AV[k].svg;});
+  $('av0').innerHTML=prof.photo?`<img src="${prof.photo}" alt="">`:AV[prof.av].svg;
+  $('nm0').textContent=prof.name||'आप';
+}
+function openSettings(first){
+  return new Promise(done=>{
+    const st={name:prof.name,av:prof.av,photo:prof.photo};lockOv2=!!first;
+    const draw=()=>{$('panel2').innerHTML=`<h2>${first?'अपना किरदार चुनो':'सेटिंग'}</h2>
+      <label class="field" for="pname">आपका नाम<input id="pname" maxlength="14" autocomplete="off" placeholder="जैसे: विकाश" value="${esc(st.name)}"></label>
+      <div class="avgrid">${Object.keys(AV).map(k=>`<button type="button" data-av="${k}" aria-pressed="${!st.photo&&st.av===k}"><span class="av">${AV[k].svg}</span>${AV[k].n}</button>`).join('')}
+      <button type="button" data-photo="1" aria-pressed="${!!st.photo}"><span class="av">${st.photo?`<img src="${st.photo}" alt="">`:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2b6a62"/><path d="M50 30v40M30 50h40" stroke="#f6efdc" stroke-width="8" stroke-linecap="round"/></svg>'}</span>अपनी फोटो</button></div>
+      <input type="file" id="photoIn" accept="image/*" hidden>
+      <div class="btns"><button class="btn" data-save="1" type="button">सेव करो</button>${first?'':'<button class="btn alt" data-cancel="1" type="button">बंद करो</button>'}</div>`;
+      $('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image(),u=URL.createObjectURL(f);
+        img.onload=()=>{const c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=160;
+          c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);st.photo=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(u);st.name=$('pname').value;draw();};
+        img.src=u;};
+    };
+    const finish=()=>{$('ov2').hidden=true;lockOv2=false;$('panel2').onclick=null;done();};
+    $('panel2').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.name=$('pname')?$('pname').value:st.name;
+      if(b.dataset.av){st.av=b.dataset.av;st.photo='';draw();}
+      else if(b.dataset.photo)$('photoIn').click();
+      else if(b.dataset.cancel)finish();
+      else if(b.dataset.save){prof={name:st.name.trim().slice(0,14),av:st.av,photo:st.photo,saved:true};
+        try{localStorage.setItem('mehfilProfile',JSON.stringify(prof));}catch(err){}
+        applyProfile();renderSeats();finish();}
+    };
+    draw();$('ov2').hidden=false;
+  });
+}
+$('logo').innerHTML=LOGO;applyProfile();
+$('setBtn').addEventListener('click',()=>openSettings(false));
 
 window.__tash={beats,legalCards,trickWinner,roundPoints,freshDeck};
 main();
