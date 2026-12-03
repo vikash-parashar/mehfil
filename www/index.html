@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);box-sizing:border-box}</style>
+</head>
+<body>
+<title>देसी ताश</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Rozha+One&display=swap">
+<style>
+/* Layout: one-screen card table. Header strip, felt table with 3 computer seats around a centre trick, player's hand fanned along the bottom. Single dark look by choice. */
+:root{
+  color-scheme:dark;
+  --ink:#0b2221;        /* page ground, deep neem green */
+  --felt:#14433f;       /* table */
+  --felt-hi:#1c5a54;
+  --sarson:#e9b824;     /* mustard-field accent */
+  --paper:#f6efdc;      /* card face */
+  --lal:#bf2f27;        /* red suits */
+  --kala:#1b1b1f;       /* black suits */
+  --text:#f2ead4;
+  --mute:#a9bdb4;
+  --line:#2b6a62;
+  --display:"Rozha One","Mukta","Noto Sans Devanagari",serif;
+  --ui:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;
+  --cw:clamp(44px,12.5vw,66px);
+  --ch:calc(var(--cw)*1.42);
+}
+html,body{height:100%}
+body{background:var(--ink);color:var(--text);font-family:var(--ui);font-size:15px;line-height:1.35;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--sarson);outline-offset:2px}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:8px;gap:8px;max-width:760px;margin-inline:auto}
+
+/* header */
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar h1{font-family:var(--display);font-weight:400;font-size:24px;margin:0;color:var(--sarson);line-height:1;margin-right:auto}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--mute);white-space:nowrap}
+.chip b{color:var(--text);font-weight:800}
+.chip .red{color:#ff8c82}
+.ghost{background:none;border:1px solid var(--sarson);color:var(--sarson);border-radius:999px;padding:3px 12px;font-weight:600;font-size:13px;min-height:30px}
+/* dari stripe, the woven floor mat a taash game is played on */
+.dari{height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--sarson) 0 14px,var(--lal) 14px 20px,var(--paper) 20px 24px,#1d3f7a 24px 38px,var(--paper) 38px 42px,var(--lal) 42px 48px)}
+
+/* table */
+.table{position:relative;min-height:0;border-radius:18px;background:radial-gradient(ellipse at 50% 45%,var(--felt-hi),var(--felt) 70%);
+  border:1px solid var(--line);display:grid;grid-template:"l t r" auto "l c r" minmax(0,1fr) / minmax(62px,1fr) minmax(0,3fr) minmax(62px,1fr);padding:8px;gap:4px}
+.seat{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);text-align:center;padding:4px;border-radius:10px;align-self:center}
+#s2{grid-area:t;flex-direction:row;justify-content:center;gap:10px;align-self:start}
+#s3{grid-area:l}#s1{grid-area:r}
+.seat .nm{font-weight:800;font-size:14px;color:var(--text)}
+.seat .bk{width:28px;height:38px;border-radius:5px;display:grid;place-items:center;font-weight:800;color:var(--ink);font-size:13px}
+.seat.turn{background:rgba(233,184,36,.14);box-shadow:0 0 0 1px var(--sarson) inset}
+.seat .kaat,.me .kaat{color:var(--sarson);font-weight:800}
+.back,.seat .bk{background:repeating-linear-gradient(45deg,#1d3f7a 0 4px,#274f95 4px 8px);border:2px solid var(--paper)}
+.seat .bk{color:var(--paper)}
+.center{grid-area:c;position:relative;min-height:calc(var(--ch)*2.25)}
+.slot{position:absolute;width:var(--cw);height:var(--ch)}
+/* चले हुए पत्ते मेज़ के बीच में एक-दूसरे पर इकट्ठे गिरते हैं */
+.slot{left:50%;top:50%}
+.slot.p0{transform:translate(-50%,3%) rotate(2deg)}
+.slot.p2{transform:translate(-50%,-103%) rotate(-3deg)}
+.slot.p1{transform:translate(54%,-50%) rotate(5deg)}
+.slot.p3{transform:translate(-154%,-50%) rotate(-5deg)}
+.slot .card{animation:drop .22s ease-out}
+.slot.win .card{box-shadow:0 0 0 3px var(--sarson),0 6px 14px rgba(0,0,0,.4)}
+@keyframes drop{from{transform:scale(1.25);opacity:.2}to{transform:none;opacity:1}}
+
+/* cards */
+.card{position:relative;width:var(--cw);height:var(--ch);flex:none;border-radius:7px;background:var(--face,var(--paper));color:var(--kala);
+  border:1px solid #cdbf9b;box-shadow:0 2px 5px rgba(0,0,0,.35);padding:0;font-family:var(--ui);display:block;text-align:left}
+.card.red{color:var(--lal)}
+/* पत्तों के डिज़ाइन, चलते खेल में बदले जा सकते हैं */
+[data-deck="gold"] .card{--face:linear-gradient(135deg,#f8de80,#c9982a 55%,#f5e08f);--kala:#1c1505;--lal:#8a120e;border-color:#8a6a14}
+[data-deck="night"] .card{--face:#1c1e26;--kala:#f2ead4;--lal:#ff6f61;border-color:#4a4f61}
+[data-deck="neel"] .card{--face:#e9f1fb;--kala:#12305e;--lal:#c22a55;border-color:#9db4d6}
+.card .c{position:absolute;left:5px;top:2px;display:flex;flex-direction:column;align-items:center;line-height:1;font-weight:800;font-size:calc(var(--cw)*.34)}
+.card .c i{font-style:normal;font-size:.9em}
+.card .big{position:absolute;right:6px;bottom:2px;font-size:calc(var(--cw)*.6);line-height:1}
+
+/* deck + shuffle */
+.deck{position:absolute;left:50%;top:50%;width:var(--cw);height:var(--ch);transform:translate(-50%,-50%)}
+.deck .back{position:absolute;inset:0;border-radius:7px;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.deck.shuf .back:nth-child(odd){animation:rl .52s ease-in-out 3}
+.deck.shuf .back:nth-child(even){animation:rr .52s ease-in-out 3}
+@keyframes rl{0%,100%{transform:none}45%{transform:translate(-62%,-6%) rotate(-9deg)}70%{transform:translate(-20%,0) rotate(-3deg)}}
+@keyframes rr{0%,100%{transform:none}45%{transform:translate(62%,-6%) rotate(9deg)}70%{transform:translate(20%,0) rotate(3deg)}}
+.fly{position:fixed;width:var(--cw);height:var(--ch);border-radius:7px;z-index:30;transition:transform .3s ease-in,opacity .3s;pointer-events:none}
+
+/* bottom */
+.me{display:flex;flex-direction:column;gap:6px;min-width:0}
+#status{min-height:22px;text-align:center;font-weight:600;color:var(--sarson)}
+.meinfo{display:flex;justify-content:center;gap:12px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.meinfo b{color:var(--text)}
+.meinfo.turn b:first-child{color:var(--sarson)}
+.hand{display:flex;justify-content:center;min-height:calc(var(--ch) + 14px);align-items:flex-end;--g:12;min-width:0}
+.hand .card{margin-left:min(4px,calc((100% - var(--n,13)*var(--cw))/var(--g)));transition:transform .12s}
+.hand .card:first-child{margin-left:0}
+.hand .card:disabled{cursor:default}
+.hand.pick .card:disabled{filter:brightness(.62)}
+.hand.pick .card:not(:disabled){transform:translateY(-12px)}
+.hand.pick .card:not(:disabled):hover{transform:translateY(-18px)}
+
+/* फेंकने वाली चीज़ें */
+.tray{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.tray button{background:none;border:1px solid var(--line);border-radius:999px;width:38px;height:38px;font-size:20px;padding:0;line-height:1}
+.tray button[aria-pressed="true"]{border-color:var(--sarson);background:rgba(233,184,36,.18)}
+.seat{cursor:pointer}
+.toss{position:fixed;z-index:40;font-size:32px;line-height:1;pointer-events:none;transition:transform .55s cubic-bezier(.3,.1,.5,1)}
+.toss.splat{animation:splat .5s ease-out forwards}
+@keyframes splat{to{scale:2.4;opacity:0}}
+.hit{animation:hit .45s}
+@keyframes hit{25%{translate:-5px 0}50%{translate:5px 0}75%{translate:-3px 0}}
+.bubble{position:fixed;z-index:41;background:var(--paper);color:var(--kala);font-weight:800;font-size:13px;padding:4px 10px;border-radius:12px;pointer-events:none;transform:translate(-50%,-100%);white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){.toss{transition:none}.hit{animation:none}}
+
+/* panels */
+.ov{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(6,22,21,.72);border-radius:18px;padding:10px;overflow:auto}
+.panel{background:var(--ink);border:1px solid var(--sarson);border-radius:14px;padding:16px;width:min(100%,360px);display:flex;flex-direction:column;gap:12px;text-align:center}
+.panel h2{font-family:var(--display);font-weight:400;font-size:22px;margin:0;color:var(--sarson);text-wrap:balance}
+.panel p{margin:0;color:var(--mute);font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{background:var(--sarson);color:var(--ink);border:0;border-radius:10px;padding:8px 16px;font-weight:800;min-height:44px;min-width:44px;font-size:16px}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.suit{background:var(--paper);font-size:17px}
+.btn.suit.red{color:var(--lal)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--mute);font-weight:600;font-size:12px}
+td:first-child,th:first-child{text-align:left}
+.neg{color:#ff8c82;font-weight:800}.pos{color:var(--sarson);font-weight:800}
+.scroll{max-height:42vh;overflow:auto}
+@media (prefers-reduced-motion:reduce){.deck.shuf .back,.slot .card{animation:none}.fly{transition:none}}
+</style>
+
+<div class="app">
+  <div>
+    <div class="bar">
+      <h1>देसी ताश</h1>
+      <span class="chip">तरफ <b id="trumpChip">♠ हुक्म</b></span>
+      <span class="chip">बाजी <b id="targetChip">–</b></span>
+      <button class="ghost" id="deckBtn" type="button">पत्ते: सफ़ेद</button>
+      <button class="ghost" id="scoreBtn" type="button">अंक देखें</button>
+    </div>
+    <div class="dari" style="margin-top:8px"></div>
+  </div>
+
+  <main class="table" id="table">
+    <div class="seat" id="s2"><div><div class="nm">फौजी</div><div id="st2">–</div></div><div class="bk" id="bk2">0</div></div>
+    <div class="seat" id="s3"><div class="nm">सरपंच</div><div class="bk" id="bk3">0</div><div id="st3">–</div></div>
+    <div class="seat" id="s1"><div class="nm">ताऊ</div><div class="bk" id="bk1">0</div><div id="st1">–</div></div>
+    <div class="center" id="center">
+      <div class="slot p0" id="sl0"></div><div class="slot p1" id="sl1"></div>
+      <div class="slot p2" id="sl2"></div><div class="slot p3" id="sl3"></div>
+      <div class="deck" id="deck" hidden><div class="back"></div><div class="back"></div><div class="back"></div><div class="back"></div><div class="back"></div><div class="back"></div></div>
+    </div>
+    <div class="ov" id="ov" hidden><div class="panel" id="panel"></div></div>
+    <div class="ov" id="ov2" hidden><div class="panel" id="panel2"></div></div>
+  </main>
+
+  <div class="me">
+    <div id="status" aria-live="polite"></div>
+    <div class="meinfo" id="meinfo"><b>आप</b><span id="st0">–</span></div>
+    <div class="tray" id="tray"></div>
+    <div class="hand" id="hand"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const NAMES=['आप','ताऊ','फौजी','सरपंच'];           // seats run anticlockwise: you, right, top, left
+const SUITS=['S','H','C','D'];
+const SYM={S:'♠',H:'♥',C:'♣',D:'♦'}, SNAME={S:'हुक्म',H:'पान',C:'चिड़ी',D:'ईंट'};
+const RL={11:'J',12:'Q',13:'K',14:'A'};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const isRed=s=>s==='H'||s==='D';
+
+let target=31,scores,history,dealer,hands,bids,made,trump,caller,trick,turn=-1,awaiting=null;
+let greeted=false,mode='minus',th=[0,0],pile=0,lastTm=-1,tWins=[0,0],tBaazi=[0,0];   // जोड़ी वाले काट बोल का हिसाब
+
+/* ---------- pure rules ---------- */
+function freshDeck(){
+  const d=[];for(const s of SUITS)for(let r=2;r<=14;r++)d.push({s,r,id:s+r});
+  const buf=new Uint32Array(52);crypto.getRandomValues(buf);          // new random order every deal
+  for(let i=51;i>0;i--){const j=buf[i]%(i+1);[d[i],d[j]]=[d[j],d[i]];}
+  return d;
+}
+function sortHand(h){h.sort((a,b)=>SUITS.indexOf(a.s)-SUITS.indexOf(b.s)||b.r-a.r);}
+function beats(c,best,tr){return c.s===best.s?c.r>best.r:c.s===tr;}
+function legalCards(h,lead){                 // चाल का रंग है तो वही; नहीं है तो काट; काट भी नहीं तो कोई भी पत्ता
+  if(!lead)return h;const f=h.filter(c=>c.s===lead);if(f.length)return f;
+  const k=h.filter(c=>c.s===trump);return k.length?k:h;
+}
+function trickWinner(t,tr){let b=t[0];for(const x of t)if(beats(x.c,b.c,tr))b=x;return b.p;}
+function roundPoints(bid,got){return got>=bid?bid:-bid;}   // कम बने तो पूरी बोली माइनस, ज़्यादा बने तो सिर्फ बोली
+
+/* ---------- computer players ---------- */
+function aiTrump(h){
+  let best=null,bs=0;
+  for(const s of ['H','C','D']){
+    const cs=h.filter(c=>c.s===s);const pts=cs.reduce((a,c)=>a+(c.r===14?3:c.r===13?2:c.r===12?1:c.r===11?.5:0),0);
+    const ok=cs.length===5||(cs.length>=4&&pts>=3)||(cs.length>=3&&pts>=5);
+    if(ok&&cs.length*2+pts>bs){bs=cs.length*2+pts;best=s;}
+  }
+  return best;
+}
+function longest(h){return SUITS.slice().sort((a,b)=>h.filter(c=>c.s===b).length-h.filter(c=>c.s===a).length)[0];}
+function aiBid(h,tr,min){
+  let e=0;
+  for(const s of SUITS){
+    const cs=h.filter(c=>c.s===s),n=cs.length,has=r=>cs.some(c=>c.r===r);
+    if(s===tr){e+=cs.filter(c=>c.r>=11).length*.9+Math.max(0,n-4)*.8;}
+    else{if(has(14))e+=1;if(has(13)&&n>=2&&n<=5)e+=.7;if(has(12)&&n>=3&&n<=4)e+=.3;
+      if(n<=1&&h.filter(c=>c.s===tr).length>=3)e+=.5;}
+  }
+  return Math.min(13,Math.max(min,Math.round(e)));
+}
+function aiPlay(p){
+  const h=hands[p],lead=trick.length?trick[0].c.s:null,legal=legalCards(h,lead),need=mode==='team'?1:bids[p]-made[p];
+  const low=a=>a.slice().sort((x,y)=>(x.s===trump)-(y.s===trump)||x.r-y.r)[0];
+  if(!lead){
+    if(need>0){
+      const ace=legal.find(c=>c.r===14&&c.s!==trump);if(ace)return ace;
+      const tr=legal.filter(c=>c.s===trump).sort((a,b)=>b.r-a.r);if(tr.length>=4&&tr[0].r>=13)return tr[0];
+      const k=legal.find(c=>c.r===13&&c.s!==trump);if(k&&Math.random()<.5)return k;
+    }
+    return low(legal);
+  }
+  let best=trick[0].c,bp=trick[0].p;for(const t of trick)if(beats(t.c,best,trump)){best=t.c;bp=t.p;}
+  if(mode==='team'&&lastTm!==p&&bp===(p+2)%4&&(trick.length===3||best.r>=12||best.s===trump))return low(legal);   // साथी जीत रहा है तो छोटा पत्ता
+  const win=legal.filter(c=>beats(c,best,trump)).sort((a,b)=>a.r-b.r);
+  if(need>0&&win.length){
+    if(trick.length===3||(win[0].s===trump&&lead!==trump))return win[0];
+    const top=win[win.length-1];return top.r>=12?top:win[0];
+  }
+  return low(legal);
+}
+
+/* ---------- drawing ---------- */
+function cardHTML(c,tag,extra){
+  const r=RL[c.r]||c.r;
+  return `<${tag} class="card${isRed(c.s)?' red':''}" ${extra||''} aria-label="${SNAME[c.s]} ${r}"><span class="c">${r}<i>${SYM[c.s]}</i></span><span class="big">${SYM[c.s]}</span></${tag}>`;
+}
+function renderHand(){
+  const h=hands?hands[0]:[],el=$('hand');
+  const legal=awaiting?new Set(awaiting.legal.map(c=>c.id)):null;
+  el.style.setProperty('--n',h.length||1);el.style.setProperty('--g',Math.max(1,h.length-1));
+  el.classList.toggle('pick',!!legal);
+  el.innerHTML=h.map(c=>cardHTML(c,'button',`type="button" data-id="${c.id}" ${legal&&legal.has(c.id)?'':'disabled'}`)).join('');
+}
+function renderSeats(){
+  for(let p=0;p<4;p++){
+    const b=bids&&bids[p]!=null?bids[p]:'–',m=made?made[p]:0;
+    const k=caller===p?' <span class="kaat">काट</span>':'';
+    $('st'+p).innerHTML=mode==='team'?`${p%2?'उनकी':'आपकी'} जोड़ी · हाथ <b>${th[p%2]}</b>${k}`:`बोली ${b} · बने ${m} · कुल <b>${scores?scores[p]:0}</b>${k}`;
+    if(p){$('bk'+p).textContent=hands?hands[p].length:0;$('s'+p).classList.toggle('turn',turn===p);}
+    else $('meinfo').classList.toggle('turn',turn===0);
+  }
+  $('trumpChip').innerHTML=`<span class="${isRed(trump)?'red':''}">${SYM[trump||'S']}</span> ${SNAME[trump||'S']}`;
+  $('targetChip').textContent=mode==='team'?'–':target;
+}
+function renderTrick(winner){
+  for(let p=0;p<4;p++){
+    const t=trick&&trick.find(x=>x.p===p),el=$('sl'+p);
+    const id=t?t.c.id:'';
+    if(el.dataset.id!==id){el.dataset.id=id;el.innerHTML=t?cardHTML(t.c,'div'):'';}
+    el.classList.toggle('win',winner===p);el.style.zIndex=t?trick.indexOf(t)+1:0;
+  }
+}
+function say(t){$('status').textContent=t;}
+function panel(html){$('panel').innerHTML=html;$('ov').hidden=false;const b=$('panel').querySelector('button');if(b)b.focus({preventScroll:true});}
+function closePanel(){$('ov').hidden=true;$('panel').innerHTML='';}
+function choose(html){                              // show a panel, resolve with the clicked button's data-v
+  return new Promise(res=>{panel(html);$('panel').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;$('panel').onclick=null;closePanel();res(b.dataset.v);};});
+}
+
+/* ---------- shuffle + deal animation ---------- */
+async function shuffleAnim(){
+  const d=$('deck');d.hidden=false;say(dealer?NAMES[dealer]+' पत्ते फेंट रहा है…':'आप पत्ते फेंट रहे हो…');
+  if(!reduced){d.classList.add('shuf');await sleep(1650);d.classList.remove('shuf');}else await sleep(500);
+}
+async function fly(p){
+  if(reduced)return;
+  const from=$('deck').getBoundingClientRect(),to=(p?$('bk'+p):$('hand')).getBoundingClientRect();
+  const f=document.createElement('div');f.className='fly back';f.style.left=from.left+'px';f.style.top=from.top+'px';
+  document.body.appendChild(f);f.getBoundingClientRect();
+  f.style.transform=`translate(${to.left+to.width/2-from.left-from.width/2}px,${to.top+to.height/2-from.top-from.height/2}px) scale(.7)`;f.style.opacity='.5';
+  setTimeout(()=>f.remove(),320);await sleep(150);
+}
+async function dealPacket(deck,first,n){
+  say((dealer?NAMES[dealer]+' बाँट रहा है':'आप बाँट रहे हो')+': '+n+'-'+n+' पत्ते');
+  for(let i=0;i<4;i++){
+    const p=(first+i)%4;await fly(p);await sleep(reduced?60:120);
+    hands[p].push(...deck.splice(0,n));if(!p)sortHand(hands[0]);
+    renderHand();renderSeats();
+  }
+}
+
+/* ---------- one round ---------- */
+async function playRound(){
+  hands=[[],[],[],[]];bids=[null,null,null,null];made=[0,0,0,0];trick=[];trump='S';caller=-1;turn=-1;th=[0,0];pile=0;lastTm=-1;
+  renderHand();renderSeats();renderTrick();
+  const deck=freshDeck(),first=(dealer+1)%4;
+  const POS=[['50%','78%'],['80%','50%'],['50%','22%'],['20%','50%']];      // गड्डी बाँटने वाले के सामने रहती है
+  $('deck').style.left=POS[dealer][0];$('deck').style.top=POS[dealer][1];
+  await shuffleAnim();
+  await dealPacket(deck,first,5);
+
+  // काट की बोली, बारी-बारी से
+  for(let i=0;i<4&&caller<0&&mode!=='minus';i++){      // माइनस में हुक्म ही तरफ रहती है, काट की बोली नहीं
+    const p=(first+i)%4;turn=p;renderSeats();
+    let pick;const forced=mode==='team'&&i===3;
+    if(p===0){
+      $('deck').hidden=true;
+      pick=await choose(`<h2>काट बोलनी है?</h2><p>अपने 5 पत्ते देखिए। ${mode==='team'?'काट बोली तो आपकी जोड़ी को 13 में से 7 हाथ उठाने होंगे।':'काट बोली तो कम से कम 5 हाथ बनाने होंगे।'}</p>
+        <div class="btns">${mode==='team'?'<button class="btn suit" style="color:var(--kala)" data-v="S" type="button">♠ हुक्म</button>':''}<button class="btn suit red" data-v="H" type="button">♥ पान</button><button class="btn suit" style="color:var(--kala)" data-v="C" type="button">♣ चिड़ी</button><button class="btn suit red" data-v="D" type="button">♦ ईंट</button></div>
+        ${forced?'<p>सबने पास किया, अब काट आपको बोलनी पड़ेगी।</p>':'<div class="btns"><button class="btn alt" data-v="" type="button">पास</button></div>'}`);
+      $('deck').hidden=false;
+    }else{say(NAMES[p]+' सोच रहा है…');await sleep(350);pick=aiTrump(hands[p]);if(!pick&&forced)pick=longest(hands[p]);}
+    if(pick){trump=pick;caller=p;say(`${NAMES[p]} ने ${SYM[pick]} ${SNAME[pick]} की काट बोली`);}
+    else say(`${NAMES[p]}: पास`);
+    renderSeats();await sleep(pick?800:350);
+  }
+  if(caller<0){say(mode==='minus'?'तरफ हुक्म है':'किसी ने काट नहीं बोली, हुक्म तरफ रहेगी');await sleep(900);}
+
+  await dealPacket(deck,first,4);await dealPacket(deck,first,4);
+  $('deck').hidden=true;
+
+  // हाथों की बोली
+  for(let i=0;i<4;i++){
+    if(mode==='team')break;          // जोड़ी वाले खेल में हाथों की बोली नहीं होती
+    const p=(first+i)%4,min=p===caller?5:1;turn=p;renderSeats();
+    if(p===0){
+      let b='';for(let n=min;n<=13;n++)b+=`<button class="btn" data-v="${n}" type="button">${n}</button>`;
+      bids[0]=+await choose(`<h2>कितने हाथ बनाओगे?</h2><p>तरफ ${SYM[trump]} ${SNAME[trump]} है।${caller===0?' काट आपकी है, कम से कम 5।':''}</p><div class="btns">${b}</div>`);
+    }else{await sleep(300);bids[p]=aiBid(hands[p],trump,min);}
+    say(`${NAMES[p]} ने ${bids[p]} हाथ बोले`);renderSeats();await sleep(300);
+  }
+
+  // 13 हाथ
+  let leader=first;
+  for(let t=0;t<13;t++){
+    trick=[];renderTrick();
+    for(let i=0;i<4;i++){
+      const p=(leader+i)%4;turn=p;renderSeats();
+      const lead=trick.length?trick[0].c.s:null;let c;
+      if(p===0){
+        say('आपकी चाल');
+        const tm=setInterval(aiMasti,4200);          // आप सोच रहे हो तब तक बाकी मस्ती करते हैं
+        c=await new Promise(res=>{awaiting={legal:legalCards(hands[0],lead),res};renderHand();});
+        awaiting=null;clearInterval(tm);
+      }else{say(NAMES[p]+' की चाल');await sleep(350);c=aiPlay(p);}
+      hands[p].splice(hands[p].indexOf(c),1);trick.push({p,c});
+      renderHand();renderSeats();renderTrick();
+    }
+    const w=trickWinner(trick,trump);made[w]++;turn=-1;let note='';
+    if(mode==='team'){           // लगातार दो हाथ जीतने पर ही मेज़ के सारे हाथ उठते हैं
+      pile++;const tm=w%2;
+      if(lastTm===w||t===12){th[tm]+=pile;note=` · ${tm?'उनकी':'आपकी'} जोड़ी ने ${pile} हाथ उठाए`;pile=0;lastTm=-1;}
+      else{lastTm=w;note=` · मेज़ पर ${pile} हाथ पड़े हैं`;}
+    }
+    say((w?`यह हाथ ${NAMES[w]} का`:'यह हाथ आपका')+note);renderTrick(w);renderSeats();
+    await sleep(700);leader=w;
+  }
+  trick=[];renderTrick();
+
+  if(mode==='team'){
+    const ct=caller%2,opp=th[1-ct],nm=t=>t?'उनकी जोड़ी':'आपकी जोड़ी';let head;
+    if(opp<2){tBaazi[ct]++;tWins[ct]++;head=nm(1-ct)+' पर बाजी आ गई';}
+    else if(th[ct]>=7){tWins[ct]++;head=nm(ct)+' ने काट पूरी की';}
+    else{tWins[1-ct]++;head=nm(ct)+' की काट फेल';}
+    renderSeats();
+    const v=await choose(`<h2>${head}</h2><p>काट ${NAMES[caller]} की थी · तरफ ${SYM[trump]} ${SNAME[trump]}</p><table><tr><th>जोड़ी</th><th>हाथ</th><th>दौर जीते</th><th>बाजी चढ़ाई</th></tr><tr><td>आप + फौजी</td><td>${th[0]}</td><td>${tWins[0]}</td><td>${tBaazi[0]}</td></tr><tr><td>ताऊ + सरपंच</td><td>${th[1]}</td><td>${tWins[1]}</td><td>${tBaazi[1]}</td></tr></table><div class="btns"><button class="btn" data-v="1" type="button">अगला दौर बाँटो</button><button class="btn alt" data-v="x" type="button">खेल बदलो</button></div>`);
+    const lt=th[0]===th[1]?-1:(th[0]<th[1]?0:1);      // कम हाथ वाली जोड़ी अगली बार बाँटेगी
+    for(let i=1;i<=4;i++){const p=(dealer+i)%4;if(lt<0||p%2===lt){dealer=p;break;}}
+    return v==='x';
+  }
+  const pts=bids.map((b,p)=>roundPoints(b,made[p]));
+  pts.forEach((x,p)=>scores[p]+=x);history.push({bids:bids.slice(),made:made.slice(),pts});
+  renderSeats();
+  const tri=mode==='solo'&&pts.filter(x=>x<0).length===3;      // तीन को एक साथ माइनस, बाजी वहीं खत्म
+  const over=tri||scores.some(s=>s>=target);
+  const rows=NAMES.map((n,p)=>`<tr><td>${n}${caller===p?' <span class="kaat">काट</span>':''}</td><td>${bids[p]}</td><td>${made[p]}</td><td class="${pts[p]<0?'neg':'pos'}">${pts[p]>0?'+':''}${pts[p]}</td><td><b>${scores[p]}</b></td></tr>`).join('');
+  const tbl=`<table><tr><th>खिलाड़ी</th><th>बोली</th><th>बने</th><th>मिले</th><th>कुल</th></tr>${rows}</table>`;
+  if(!over){await choose(`<h2>दौर ${history.length} पूरा</h2>${tbl}<div class="btns"><button class="btn" data-v="1" type="button">अगला दौर बाँटो</button></div>`);}
+  else{
+    const hi=Math.max(...scores),lo=Math.min(...scores);
+    const win=NAMES.filter((_,p)=>tri?pts[p]>=0:scores[p]===hi).join(', '),lose=NAMES.filter((_,p)=>tri?pts[p]<0:scores[p]===lo).join(', ');
+    await choose(`<h2>${target} की बाजी ${win==='आप'?'आपने जीती':win+' ने जीती'}</h2><p>${tri?'एक ही दौर में तीनों को माइनस लगी, बाजी यहीं खत्म। हारे: ':'सबसे कम हाथ (हार): '}${lose}</p>${tbl}<div class="btns"><button class="btn" data-v="1" type="button">नई बाजी</button></div>`);
+  }
+  const lo=Math.min(...scores);                 // अगली बार वही बाँटेगा जिसका स्कोर सबसे कम है
+  for(let i=1;i<=4;i++){const p=(dealer+i)%4;if(scores[p]===lo){dealer=p;break;}}
+  return over;
+}
+
+async function main(){
+  for(;;){
+    scores=[0,0,0,0];history=[];hands=null;bids=null;made=null;trump='S';caller=-1;renderSeats();renderHand();say('');
+    if(!greeted){greeted=true;await choose(`<h2>राम राम जी!</h2><p>देसी ताश की बैठक में स्वागत है। पत्ते तैयार हैं, चौकड़ी जमाओ।</p><div class="btns"><button class="btn" data-v="1" type="button">खेल शुरू करो</button></div>`);}
+    mode=await choose(`<h2>कौन सा खेल?</h2><p>माइनस में हुक्म ही तरफ रहती है। काट बोल में तरफ बोली जाती है।</p><div class="btns"><button class="btn" data-v="minus" type="button">माइनस (हुक्म तरफ)</button><button class="btn" data-v="solo" type="button">काट बोल (अकेले-अकेले)</button><button class="btn" data-v="team" type="button">काट बोल (जोड़ी)</button></div>`);
+    tWins=[0,0];tBaazi=[0,0];th=[0,0];renderSeats();
+    for(;;){
+      const who=await choose(`<h2>किसके साथ खेलना है?</h2><div class="btns"><button class="btn" data-v="c" type="button">कंप्यूटर के साथ</button><button class="btn alt" data-v="f" type="button">दोस्तों के साथ</button></div>`);
+      if(who==='c')break;
+      await choose(`<h2>दोस्तों वाली मेज़</h2><p>दोस्तों को बुलाकर खेलना अभी नहीं बना है। फिलहाल कंप्यूटर के साथ खेलिए।</p><div class="btns"><button class="btn" data-v="1" type="button">ठीक है</button></div>`);
+    }
+    if(mode!=='team')target=+await choose(`<h2>${mode==='solo'?'काट बोल':'माइनस'}</h2><p>आप और 3 कंप्यूटर खिलाड़ी। जितने हाथ बोले उतने बनाओ: कम बने तो पूरी बोली माइनस, ज़्यादा बने तो सिर्फ बोली के अंक।</p><p>कितने की बाजी?</p>
+      <div class="btns"><button class="btn" data-v="21" type="button">21</button><button class="btn" data-v="31" type="button">31</button><button class="btn" data-v="51" type="button">51</button></div>`);
+    dealer=crypto.getRandomValues(new Uint8Array(1))[0]%4;renderSeats();
+    while(!(await playRound()));
+  }
+}
+
+/* ---------- देसी मस्ती: टमाटर, चप्पल वगैरह ---------- */
+const TOSS=['🍅','🩴','🥚','💐','😂'],TAUNT=['चाल दे भाई!','सो गया के?','रै जल्दी कर!','पत्ता गेर दे!','घणा मत सोच!'];
+let armed='🍅';
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const seatEl=p=>p?$('s'+p):$('meinfo');
+function toss(from,to,em){
+  const a=seatEl(from).getBoundingClientRect(),b=seatEl(to).getBoundingClientRect(),t=seatEl(to);
+  const f=document.createElement('div');f.className='toss';f.textContent=em;
+  f.style.left=(a.left+a.width/2-16)+'px';f.style.top=(a.top+a.height/2-16)+'px';
+  document.body.appendChild(f);f.getBoundingClientRect();
+  f.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) rotate(540deg)`;
+  setTimeout(()=>{f.classList.add('splat');t.classList.add('hit');setTimeout(()=>{f.remove();t.classList.remove('hit');},520);},reduced?30:560);
+}
+function bubble(p,text){
+  const r=seatEl(p).getBoundingClientRect(),b=document.createElement('div');b.className='bubble';b.textContent=text;
+  b.style.left=Math.min(innerWidth-70,Math.max(70,r.left+r.width/2))+'px';b.style.top=Math.max(34,r.top)+'px';
+  document.body.appendChild(b);setTimeout(()=>b.remove(),1700);
+}
+function aiMasti(){
+  const f=1+Math.floor(Math.random()*3);let t=Math.floor(Math.random()*4);if(t===f)t=0;
+  toss(f,t,pick(TOSS.slice(0,3)));if(t===0)bubble(f,pick(TAUNT));
+}
+$('tray').innerHTML='<span>चुनो, फिर खिलाड़ी पर टैप करो:</span>'+TOSS.map(e=>`<button type="button" data-e="${e}" aria-pressed="${e===armed}" aria-label="${e} चुनो">${e}</button>`).join('');
+$('tray').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;armed=b.dataset.e;
+  $('tray').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+[1,2,3].forEach(p=>$('s'+p).addEventListener('click',()=>{toss(0,p,armed);
+  if(Math.random()<.5)setTimeout(()=>{toss(p,0,pick(TOSS.slice(0,3)));bubble(p,pick(['ठहर जा!','ले तू भी!','रै के करै सै!']));},900);}));
+
+$('hand').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-id]');if(!b||!awaiting)return;
+  const c=awaiting.legal.find(x=>x.id===b.dataset.id);if(c)awaiting.res(c);
+});
+$('scoreBtn').addEventListener('click',()=>{
+  const head='<tr><th>दौर</th>'+NAMES.map(n=>`<th>${n}</th>`).join('')+'</tr>';
+  const rows=(history||[]).map((h,i)=>`<tr><td>${i+1}</td>`+h.pts.map((x,p)=>`<td class="${x<0?'neg':''}">${x>0?'+':''}${x} <small>(${h.made[p]}/${h.bids[p]})</small></td>`).join('')+'</tr>').join('');
+  const tot='<tr><td><b>कुल</b></td>'+(scores||[0,0,0,0]).map(s=>`<td class="pos">${s}</td>`).join('')+'</tr>';
+  $('panel2').innerHTML=`<h2>अंक तालिका</h2><p>${target} की बाजी · कोष्ठक में बने/बोली</p><div class="scroll"><table>${head}${rows||'<tr><td colspan="5">अभी कोई दौर पूरा नहीं हुआ</td></tr>'}${tot}</table></div><div class="btns"><button class="btn" id="closeScore" type="button">बंद करो</button></div>`;
+  $('ov2').hidden=false;$('closeScore').focus();
+});
+$('ov2').addEventListener('click',e=>{if(e.target.id==='closeScore'||e.target===$('ov2'))$('ov2').hidden=true;});
+
+const DECKS=[['white','सफ़ेद'],['gold','गोल्डन'],['night','काले'],['neel','नीले']];let deckI=0;
+function setDeck(i){deckI=i%DECKS.length;document.body.dataset.deck=DECKS[deckI][0];$('deckBtn').textContent='पत्ते: '+DECKS[deckI][1];
+  try{localStorage.setItem('tashDeck',deckI);}catch(e){}}
+try{setDeck(+localStorage.getItem('tashDeck')||0);}catch(e){setDeck(0);}
+$('deckBtn').addEventListener('click',()=>setDeck(deckI+1));
+
+window.__tash={beats,legalCards,trickWinner,roundPoints,freshDeck};
+main();
+})();
+</script>
+
+</body>
+</html>
