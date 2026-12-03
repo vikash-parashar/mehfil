@@ -21,8 +21,11 @@ Files: `logo/symbol.svg|png`, `logo/app-icon.svg|png`, `logo/wordmark-on-dark|li
 `logo/symbol-mono-dark|light.svg`. The wordmark SVGs use live text and need Rozha One and Mukta installed; the PNGs are rendered with the real fonts.
 
 ## Avatars
-Six original characters in `avatars/` (SVG + 512px PNG): chaudhary, fauji, kisan, doctor, engineer, student.
+Six original village-men characters in `avatars/` (SVG + 512px PNG): v1 Ramphal, v2 Dharambir, v3 Satbir, v4 Balwan, v5 Jaibhagwan, v6 Krishan. (The earlier profession set was dropped at Vikash's request.)
 They are generated from the `AV` object in `src/game.html`; edit there and re-export.
 
 ## App icon and splash
 Sources in `assets/` are turned into Android icons by `@capacitor/assets` during the GitHub build.
+
+## Orientation and opening
+The Android app is locked to landscape. On open, four villagers walk in from four sides, sit round the dari and throw a card each, then the name appears (tap to skip).
