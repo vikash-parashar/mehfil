@@ -29,3 +29,8 @@ Sources in `assets/` are turned into Android icons by `@capacitor/assets` during
 
 ## Orientation and opening
 The Android app is locked to landscape. On open, four villagers walk in from four sides, sit round the dari and throw a card each, then the name appears (tap to skip).
+
+## Tables, motion and sound
+Five table looks, chosen in Settings: baithak (felt with wooden rim), dari, charpai (jute weave), chaupal (mud floor), shahi (maroon and gold).
+Shuffle is a two-pass riffle; cards are dealt in 5-4-4 packets from the dealer; played cards fly from the player to the centre and the won hand slides to the winner.
+All sounds are synthesised in code (no audio files): riffle, deal, card slap, sweep, win/lose, tap. Sound can be turned off in Settings.

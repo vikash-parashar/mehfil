@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .seat .bk{width:28px;height:38px;border-radius:5px;display:grid;place-items:center;font-weight:800;color:var(--ink);font-size:13px}
 .seat.turn{background:rgba(233,184,36,.14);box-shadow:0 0 0 1px var(--sarson) inset}
 .seat .kaat,.me .kaat{color:var(--sarson);font-weight:800}
-.back,.seat .bk{background:repeating-linear-gradient(45deg,#1d3f7a 0 4px,#274f95 4px 8px);border:2px solid var(--paper)}
+.back,.seat .bk{background:radial-gradient(circle at 50% 50%,var(--sarson) 0 9%,transparent 10%),radial-gradient(circle at 50% 50%,transparent 0 22%,rgba(233,184,36,.55) 23% 26%,transparent 27%),repeating-linear-gradient(45deg,#7a1a22 0 4px,#93242c 4px 8px);border:2px solid var(--paper)}
 .seat .bk{color:var(--paper)}
 .center{grid-area:c;position:relative;min-height:calc(var(--ch)*2.25)}
 .slot{position:absolute;width:var(--cw);height:var(--ch)}
@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .slot.p2{transform:translate(-50%,-103%) rotate(-3deg)}
 .slot.p1{transform:translate(54%,-50%) rotate(5deg)}
 .slot.p3{transform:translate(-154%,-50%) rotate(-5deg)}
-.slot .card{animation:drop .22s ease-out}
+
 .slot.win .card{box-shadow:0 0 0 3px var(--sarson),0 6px 14px rgba(0,0,0,.4)}
 @keyframes drop{from{transform:scale(1.25);opacity:.2}to{transform:none;opacity:1}}
 
@@ -194,6 +194,33 @@ button{font:inherit;color:inherit;cursor:pointer}
   #ov2{inset:0;z-index:25}
 }
 
+/* मेज़ के देसी रूप: लकड़ी की किनारी के साथ */
+.table{border:0;margin:7px;box-shadow:0 0 0 5px var(--rim1,#7a4d26),0 0 0 7px var(--rim2,#3a2412),0 10px 24px rgba(0,0,0,.45),inset 0 0 50px rgba(0,0,0,.4);
+  background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.1),transparent 65%),repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 2px,transparent 2px 9px),#17514a}
+[data-table="dari"] .table{--rim1:#f6efdc;--rim2:#bf2f27;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px),linear-gradient(#1d3566,#1d3566) center/calc(100% - 44px) calc(100% - 44px) no-repeat,repeating-linear-gradient(90deg,#bf2f27 0 10px,#e9b824 10px 16px,#f6efdc 16px 20px,#1d3566 20px 30px,#f6efdc 30px 34px,#e9b824 34px 40px)}
+[data-table="charpai"] .table{--rim1:#a9743c;--rim2:#4a2e14;
+  background:radial-gradient(ellipse at 50% 42%,rgba(255,240,200,.12),transparent 65%),repeating-linear-gradient(45deg,rgba(0,0,0,.25) 0 3px,transparent 3px 14px),repeating-linear-gradient(-45deg,rgba(255,235,190,.17) 0 3px,transparent 3px 14px),#73532e}
+[data-table="chaupal"] .table{--rim1:#5a2c18;--rim2:#f6efdc;outline:3px dotted rgba(246,239,220,.75);outline-offset:-15px;
+  background:radial-gradient(ellipse at 50% 40%,#b56338,#7a3a20 80%)}
+[data-table="shahi"] .table{--rim1:#d9a520;--rim2:#6b4a08;outline:1px solid rgba(233,184,36,.7);outline-offset:-11px;
+  background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.1),transparent 60%),repeating-linear-gradient(60deg,rgba(0,0,0,.08) 0 2px,transparent 2px 12px),repeating-linear-gradient(-60deg,rgba(255,255,255,.035) 0 2px,transparent 2px 12px),#6d1628}
+.seat{color:#e6dfcd}.seat .nm{color:#fffaf0;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.seat>div,.seat #st1,.seat #st3{text-shadow:0 1px 2px rgba(0,0,0,.55)}
+
+/* बटन और डिब्बे: सुनहरे, हल्के उभार के साथ */
+.btn{background:linear-gradient(180deg,#f8d873,#e0a81a);border:1px solid #b88511;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 #8f660c,0 5px 12px rgba(0,0,0,.3);transition:transform .06s}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 #8f660c}
+.btn.alt{background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}
+.btn.suit{background:linear-gradient(180deg,#fffaf0,var(--paper))}
+.ghost{background:rgba(233,184,36,.09)}
+.ghost:active{background:rgba(233,184,36,.25)}
+.panel{background:linear-gradient(180deg,#133935,#0b2221);box-shadow:inset 0 0 0 1px rgba(233,184,36,.22),0 16px 40px rgba(0,0,0,.55)}
+.card{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 6px rgba(0,0,0,.4)}
+.swatches{display:flex;gap:6px;flex-wrap:wrap}
+.swatches button{border:2px solid var(--line);border-radius:10px;background:rgba(255,255,255,.05);color:var(--text);font-size:13px;font-weight:600;padding:5px 10px;min-height:34px}
+.swatches button[aria-pressed="true"]{border-color:var(--sarson);background:rgba(233,184,36,.18)}
+
 /* panels */
 .ov{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(6,22,21,.72);border-radius:18px;padding:10px;overflow:auto}
 .panel{background:var(--ink);border:1px solid var(--sarson);border-radius:14px;padding:16px;width:min(100%,360px);display:flex;flex-direction:column;gap:12px;text-align:center}
@@ -233,7 +260,7 @@ td:first-child,th:first-child{text-align:left}
     <div class="center" id="center">
       <div class="slot p0" id="sl0"></div><div class="slot p1" id="sl1"></div>
       <div class="slot p2" id="sl2"></div><div class="slot p3" id="sl3"></div>
-      <div class="deck" id="deck" hidden><div class="back"></div><div class="back"></div><div class="back"></div><div class="back"></div><div class="back"></div><div class="back"></div></div>
+      <div class="deck" id="deck" hidden></div>
     </div>
     <div class="ov" id="ov" hidden><div class="panel" id="panel"></div></div>
     <div class="ov" id="ov2" hidden><div class="panel" id="panel2"></div></div>
@@ -346,7 +373,9 @@ function renderTrick(winner){
   for(let p=0;p<4;p++){
     const t=trick&&trick.find(x=>x.p===p),el=$('sl'+p);
     const id=t?t.c.id:'';
-    if(el.dataset.id!==id){el.dataset.id=id;el.innerHTML=t?cardHTML(t.c,'div'):'';}
+    if(el.dataset.id!==id){el.dataset.id=id;el.innerHTML=t?cardHTML(t.c,'div'):'';
+      if(t){SFX.play();if(!reduced){const a=(p?$('av'+p):$('hand')).getBoundingClientRect(),b=el.getBoundingClientRect();
+        el.firstElementChild.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(.6) rotate(${p%2?70:-25}deg)`,opacity:.6},{transform:'none',opacity:1}],{duration:240,easing:'cubic-bezier(.2,.8,.3,1)'});}}}
     el.classList.toggle('win',winner===p);el.style.zIndex=t?trick.indexOf(t)+1:0;
   }
 }
@@ -358,25 +387,72 @@ function choose(html){                              // show a panel, resolve wit
 }
 
 /* ---------- shuffle + deal animation ---------- */
+/* ---------- आवाज़: बिना फ़ाइल के, सीधे बनाई हुई ---------- */
+let AC=null,soundOn=true;try{soundOn=localStorage.getItem('mehfilSound')!=='0';}catch(e){}
+function ac(){if(!soundOn)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){AC=null;}return AC;}
+document.addEventListener('pointerdown',()=>ac(),{passive:true});
+function noise(dur,freq,q,vol,when){const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*dur),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.2);
+  const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=freq;f.Q.value=q;g.gain.value=vol;
+  src.connect(f);f.connect(g);g.connect(a.destination);src.start(a.currentTime+(when||0));}
+function tone(freq,dur,vol,when){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(when||0);o.type='triangle';o.frequency.value=freq;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur);}
+const SFX={
+  tick:()=>noise(.035,3200,1.2,.5),
+  riffle:n=>{for(let i=0;i<n;i++)noise(.03,2600+Math.random()*1400,1.5,.45,i*.042);},      // फेंटने की फर्र-फर्र
+  deal:()=>noise(.09,1800,.8,.5),                                                          // पत्ते बँटने की सरसराहट
+  play:()=>{noise(.06,900,.7,.7);noise(.04,3000,1,.25,.01);},                               // मेज़ पर पत्ता पटकना
+  sweep:()=>noise(.22,1400,.5,.35),
+  win:()=>{tone(660,.14,.12);tone(880,.2,.12,.1);},lose:()=>{tone(300,.25,.12);tone(220,.3,.12,.15);},
+  tap:()=>noise(.02,2200,2,.3),splat:()=>noise(.12,500,.6,.6)
+};
+document.addEventListener('click',e=>{if(e.target.closest('button'))SFX.tap();});
+
+/* ---------- shuffle + deal animation ---------- */
+const NB=12;$('deck').innerHTML='<div class="back"></div>'.repeat(NB);
 async function shuffleAnim(){
-  const d=$('deck');d.hidden=false;say(dealer?NAMES[dealer]+' पत्ते फेंट रहा है…':'आप पत्ते फेंट रहे हो…');
-  if(!reduced){d.classList.add('shuf');await sleep(1650);d.classList.remove('shuf');}else await sleep(500);
+  const d=$('deck'),cs=[...d.children];d.hidden=false;say(dealer?NAMES[dealer]+' पत्ते फेंट रहा है…':'आप पत्ते फेंट रहे हो…');
+  const square=()=>cs.forEach((c,i)=>{c.style.zIndex=i;c.style.transform=`translateY(${-i*.6}px)`;});
+  cs.forEach(c=>c.style.transition='none');square();
+  if(reduced){await sleep(400);return;}
+  const W=d.offsetWidth;
+  for(let r=0;r<2;r++){
+    // गड्डी के दो हिस्से
+    cs.forEach((c,i)=>{const L=i<NB/2;c.style.transition='transform .2s ease-out';c.style.transform=`translate(${L?-W*.62:W*.62}px,${-(i%(NB/2))*.8}px) rotate(${L?-7:7}deg)`;});
+    await sleep(240);
+    // रिफ़ल: दोनों तरफ से बारी-बारी एक-एक पत्ता बीच में गिरता है
+    SFX.riffle(NB);
+    for(let k=0;k<NB;k++){const c=cs[k%2?NB/2+(k>>1):(k>>1)];c.style.transition='transform .11s ease-in';c.style.zIndex=k+1;c.style.transform=`translate(0,${-k*.9}px)`;await sleep(42);}
+    await sleep(130);
+    // थपथपाकर गड्डी बराबर करना
+    cs.forEach(c=>c.style.transition='transform .12s');square();SFX.tick();await sleep(170);
+  }
 }
-async function fly(p){
+async function flyPacket(p,n){
   if(reduced)return;
   const from=$('deck').getBoundingClientRect(),to=(p?$('bk'+p):$('hand')).getBoundingClientRect();
-  const f=document.createElement('div');f.className='fly back';f.style.left=from.left+'px';f.style.top=from.top+'px';
-  document.body.appendChild(f);f.getBoundingClientRect();
-  f.style.transform=`translate(${to.left+to.width/2-from.left-from.width/2}px,${to.top+to.height/2-from.top-from.height/2}px) scale(.7)`;f.style.opacity='.5';
-  setTimeout(()=>f.remove(),320);await sleep(150);
+  const dx=to.left+to.width/2-from.left-from.width/2,dy=to.top+to.height/2-from.top-from.height/2;
+  for(let k=0;k<Math.min(n,3);k++){
+    const f=document.createElement('div');f.className='fly back';f.style.transition='none';f.style.left=from.left+'px';f.style.top=from.top+'px';document.body.appendChild(f);
+    f.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${(k-1)*14+(p%2?90:0)}deg) scale(${p?.5:.9})`,opacity:.9}],
+      {duration:230,delay:k*28,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).onfinish=()=>f.remove();
+  }
+  SFX.deal();await sleep(190);
 }
 async function dealPacket(deck,first,n){
   say((dealer?NAMES[dealer]+' बाँट रहा है':'आप बाँट रहे हो')+': '+n+'-'+n+' पत्ते');
   for(let i=0;i<4;i++){
-    const p=(first+i)%4;await fly(p);await sleep(reduced?60:120);
+    const p=(first+i)%4;await flyPacket(p,n);
     hands[p].push(...deck.splice(0,n));if(!p)sortHand(hands[0]);
     renderHand();renderSeats();
   }
+}
+async function sweep(w){                         // जीता हुआ हाथ जीतने वाले की तरफ सरकता है
+  if(reduced)return;SFX.sweep();
+  const to=w<0?null:$('av'+w).getBoundingClientRect();
+  for(let p=0;p<4;p++){const c=$('sl'+p).firstElementChild;if(!c)continue;const r=c.getBoundingClientRect();
+    c.animate([{transform:'none',opacity:1},{transform:to?`translate(${to.left+to.width/2-r.left-r.width/2}px,${to.top+to.height/2-r.top-r.height/2}px) scale(.3)`:'scale(.6)',opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'});}
+  await sleep(250);
 }
 
 /* ---------- one round ---------- */
@@ -443,7 +519,7 @@ async function playRound(){
       else{lastTm=w;note=` · मेज़ पर ${pile} हाथ पड़े हैं`;}
     }
     say((w?`यह हाथ ${NAMES[w]} का`:'यह हाथ आपका')+note);renderTrick(w);renderSeats();
-    await sleep(700);leader=w;
+    await sleep(520);await sweep(mode==='team'&&lastTm!==-1?-1:w);leader=w;
   }
   trick=[];renderTrick();
 
@@ -458,7 +534,7 @@ async function playRound(){
     for(let i=1;i<=4;i++){const p=(dealer+i)%4;if(lt<0||p%2===lt){dealer=p;break;}}
     return v==='x';
   }
-  const pts=bids.map((b,p)=>roundPoints(b,made[p]));
+  const pts=bids.map((b,p)=>roundPoints(b,made[p]));SFX[pts[0]>=0?'win':'lose']();
   pts.forEach((x,p)=>scores[p]+=x);history.push({bids:bids.slice(),made:made.slice(),pts});
   renderSeats();
   const tri=mode==='solo'&&pts.filter(x=>x<0).length===3;      // तीन को एक साथ माइनस, बाजी वहीं खत्म
@@ -506,7 +582,7 @@ function toss(from,to,em){
   f.style.left=(a.left+a.width/2-16)+'px';f.style.top=(a.top+a.height/2-16)+'px';
   document.body.appendChild(f);f.getBoundingClientRect();
   f.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) rotate(540deg)`;
-  setTimeout(()=>{f.classList.add('splat');t.classList.add('hit');setTimeout(()=>{f.remove();t.classList.remove('hit');},520);},reduced?30:560);
+  setTimeout(()=>{SFX.splat();f.classList.add('splat');t.classList.add('hit');setTimeout(()=>{f.remove();t.classList.remove('hit');},520);},reduced?30:560);
 }
 function bubble(p,text){
   const r=seatEl(p).getBoundingClientRect(),b=document.createElement('div');b.className='bubble';b.textContent=text;
@@ -566,6 +642,9 @@ const AV={                                    // गाँव के आम आ�
 };
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let prof={name:'',av:'v3',photo:'',saved:false},lockOv2=false;
+const TABLES=[['baithak','बैठक'],['dari','दरी'],['charpai','चारपाई'],['chaupal','चौपाल'],['shahi','शाही']];let tableKey='baithak';
+function setTable(k){tableKey=TABLES.some(t=>t[0]===k)?k:'baithak';document.body.dataset.table=tableKey;try{localStorage.setItem('mehfilTable',tableKey);}catch(e){}}
+try{setTable(localStorage.getItem('mehfilTable'));}catch(e){setTable('baithak');}
 try{const j=JSON.parse(localStorage.getItem('mehfilProfile')||'null');if(j&&AV[j.av])prof=Object.assign(prof,j);}catch(e){}
 function applyProfile(){
   NAMES[0]=prof.name?esc(prof.name):'आप';
@@ -581,6 +660,8 @@ function openSettings(first){
       <label class="field" for="pname">आपका नाम<input id="pname" maxlength="14" autocomplete="off" placeholder="जैसे: विकाश" value="${esc(st.name)}"></label>
       <div class="avgrid">${Object.keys(AV).map(k=>`<button type="button" data-av="${k}" aria-pressed="${!st.photo&&st.av===k}"><span class="av">${AV[k].svg}</span>${AV[k].n}</button>`).join('')}
       <button type="button" data-photo="1" aria-pressed="${!!st.photo}"><span class="av">${st.photo?`<img src="${st.photo}" alt="">`:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2b6a62"/><path d="M50 30v40M30 50h40" stroke="#f6efdc" stroke-width="8" stroke-linecap="round"/></svg>'}</span>अपनी फोटो</button></div>
+      <div class="field">मेज़ का रूप<div class="swatches">${TABLES.map(t=>`<button type="button" data-table="${t[0]}" aria-pressed="${tableKey===t[0]}">${t[1]}</button>`).join('')}</div></div>
+      <div class="field">आवाज़<div class="swatches"><button type="button" data-sound="1" aria-pressed="${soundOn}">चालू</button><button type="button" data-sound="0" aria-pressed="${!soundOn}">बंद</button></div></div>
       <input type="file" id="photoIn" accept="image/*" hidden>
       <div class="btns"><button class="btn" data-save="1" type="button">सेव करो</button>${first?'':'<button class="btn alt" data-cancel="1" type="button">बंद करो</button>'}</div>`;
       $('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image(),u=URL.createObjectURL(f);
@@ -591,6 +672,8 @@ function openSettings(first){
     const finish=()=>{$('ov2').hidden=true;lockOv2=false;$('panel2').onclick=null;done();};
     $('panel2').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.name=$('pname')?$('pname').value:st.name;
       if(b.dataset.av){st.av=b.dataset.av;st.photo='';draw();}
+      else if(b.dataset.table){setTable(b.dataset.table);draw();}
+      else if(b.dataset.sound){soundOn=b.dataset.sound==='1';try{localStorage.setItem('mehfilSound',soundOn?'1':'0');}catch(err){}draw();}
       else if(b.dataset.photo)$('photoIn').click();
       else if(b.dataset.cancel)finish();
       else if(b.dataset.save){prof={name:st.name.trim().slice(0,14),av:st.av,photo:st.photo,saved:true};
