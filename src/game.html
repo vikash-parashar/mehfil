@@ -322,6 +322,18 @@ td:first-child,th:first-child{text-align:left}
   .ov{inset:0 0 calc(var(--ch) + 14px) 0}
 }
 @media (prefers-reduced-motion:reduce){.seat.turn .av,.meinfo.turn .av{animation:none}}
+
+/* असली ताश की तस्वीरें: ऊपर-बाएँ का अंक पढ़ने लायक बना रहता है */
+.card .pic{position:absolute;inset:2px;border-radius:5px;background:center/auto 100% no-repeat;mix-blend-mode:multiply;pointer-events:none}
+.card.ace .pic{inset:33% 8% 6% 8%;background-size:contain}
+.card.court .big,.card.ace .big{display:none}
+.card.court .c,.card.ace .c{z-index:1}
+.card.court .c{left:1px;top:1px;padding:1px 3px 2px 3px;border-radius:5px 0 6px 0;background:var(--tab,var(--paper))}
+[data-deck="gold"] .card{--tab:#f3d877}
+[data-deck="neel"] .card{--tab:#e9f1fb}
+[data-deck="night"] .card{--tab:#1c1e26}
+[data-deck="night"] .card .pic{mix-blend-mode:normal;inset:3px}
+[data-deck="night"] .card.ace .pic{inset:26% 9% 7% 9%;border-radius:6px}
 </style>
 
 <div class="app">
@@ -432,7 +444,8 @@ function aiPlay(p){
 /* ---------- drawing ---------- */
 function cardHTML(c,tag,extra){
   const r=RL[c.r]||c.r;
-  return `<${tag} class="card${isRed(c.s)?' red':''}" ${extra||''} aria-label="${SNAME[c.s]} ${r}"><span class="c">${r}<i>${SYM[c.s]}</i></span><span class="big">${SYM[c.s]}</span></${tag}>`;
+  const pic=c.r>=11?`<span class="pic" style="background-image:url(cards/${r}${c.s}.webp)"></span>`:'';      // इक्का, बादशाह, बेगम, गुलाम की असली तस्वीर
+  return `<${tag} class="card${isRed(c.s)?' red':''}${c.r===14?' ace':c.r>=11?' court':''}" ${extra||''} aria-label="${SNAME[c.s]} ${r}">${pic}<span class="c">${r}<i>${SYM[c.s]}</i></span><span class="big">${SYM[c.s]}</span></${tag}>`;
 }
 function renderHand(){
   const h=hands?hands[0]:[],el=$('hand');
@@ -837,6 +850,8 @@ function playIntro(){                       // चार आदमी चार�
 }
 $('logo').innerHTML=LOGO;applyProfile();
 $('setBtn').addEventListener('click',()=>openSettings(false));
+
+['J','Q','K','A'].forEach(r=>SUITS.forEach(x=>{const i=new Image();i.src='cards/'+r+x+'.webp';}));      // तस्वीरें पहले से मँगवा लो
 
 window.__tash={beats,legalCards,trickWinner,roundPoints,freshDeck};
 main();

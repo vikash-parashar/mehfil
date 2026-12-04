@@ -1,0 +1,232 @@
+<title>महफ़िल की गड्डियाँ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Rozha+One&family=Playfair+Display:wght@700;900&display=swap">
+<style>
+/* Layout: review sheet. 12 numbered deck tiles (box, back, ace, court, number), then one phone-landscape charpai table for the chosen deck, then the same 13-card hand in every style for side-by-side reading. Single dark look by choice. */
+:root{color-scheme:dark;--ink:#0b2221;--felt:#14433f;--line:#2b6a62;--sarson:#e9b824;--text:#f2ead4;--mute:#a9bdb4;--paper:#f6efdc;
+  --display:"Rozha One","Mukta","Noto Sans Devanagari",serif;--ui:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;--idx:"Playfair Display",Georgia,serif}
+body{background:var(--ink);color:var(--text);font-family:var(--ui);font-size:15px;line-height:1.4}
+.wrap{max-width:1100px;margin-inline:auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--display);font-weight:400;color:var(--sarson);font-size:30px;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:21px;margin:0;color:var(--sarson)}
+p{margin:0;color:var(--mute);max-width:65ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.tile{font:inherit;color:inherit;text-align:left;cursor:pointer;background:#0f2e2c;border:2px solid var(--line);border-radius:14px;padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile[aria-pressed="true"]{border-color:var(--sarson);background:#133935}
+.tile:focus-visible,.pill:focus-visible{outline:2px solid var(--sarson);outline-offset:2px}
+.tile .nm{display:flex;align-items:baseline;gap:8px}
+.tile .nm b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--sarson);font-variant-numeric:tabular-nums}
+.tile .nm span{font-weight:800;font-size:16px}
+.tile .nm small{color:var(--mute);font-size:12px;margin-left:auto}
+.row5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end}
+.row5 figure{margin:0;display:flex;flex-direction:column;gap:3px;align-items:center;min-width:0}
+.row5 figcaption{font-size:10px;color:var(--mute);letter-spacing:.04em}
+.cd{position:relative;width:100%;aspect-ratio:100/142;border-radius:6%/4.2%;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.45);container-type:inline-size}
+.cd>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ix{position:absolute;left:5%;top:2.5%;display:flex;flex-direction:column;align-items:center;line-height:.95;font-family:var(--idx);font-weight:900;font-size:23cqw;z-index:2}
+.ix svg{width:.72em;height:.72em;display:block;margin-top:.04em}
+.ix.b{left:auto;top:auto;right:5%;bottom:2.5%;transform:rotate(180deg)}
+.ix.ten{letter-spacing:-.08em}
+.box{position:relative;width:100%;aspect-ratio:100/150;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
+.box svg{width:100%;height:100%;display:block}
+/* phone */
+.phone{container-type:inline-size;width:100%;max-width:820px;margin-inline:auto;aspect-ratio:20/9;border-radius:3.2cqw;background:#081a19;border:.5cqw solid #1d2a29;position:relative;overflow:hidden}
+.tbl{position:absolute;inset:3cqw 3cqw 17.5cqw 3cqw;border-radius:2.4cqw;box-shadow:0 0 0 .7cqw #a9743c,0 0 0 1cqw #4a2e14,inset 0 0 6cqw rgba(0,0,0,.45);
+  background:radial-gradient(ellipse at 50% 42%,rgba(255,240,200,.12),transparent 65%),repeating-linear-gradient(45deg,rgba(0,0,0,.25) 0 .4cqw,transparent .4cqw 1.8cqw),repeating-linear-gradient(-45deg,rgba(255,235,190,.17) 0 .4cqw,transparent .4cqw 1.8cqw),#73532e}
+.opp{position:absolute;display:flex;flex-direction:column;align-items:center;gap:.4cqw;font-size:1.7cqw;font-weight:800;color:#fffaf0;text-shadow:0 1px 2px #000}
+.opp .mini{width:4.4cqw}
+.opp.t{left:50%;top:4.2cqw;transform:translateX(-50%);flex-direction:row;gap:1cqw}.opp.l{left:7cqw;top:10cqw}.opp.r{right:7cqw;top:10cqw}
+.trick{position:absolute;left:50%;top:15cqw;width:0;height:0}
+.trick .cd{position:absolute;width:7.6cqw}
+.hand{position:absolute;left:3cqw;right:3cqw;bottom:1.2cqw;display:flex;justify-content:center}
+.hand .cd{width:8.6cqw;flex:none;margin-left:-2.6cqw;box-shadow:0 .2cqw .8cqw rgba(0,0,0,.5)}
+.hand .cd:first-child{margin-left:0}.hand .cd.gap{margin-left:-1.4cqw}
+.strip{display:flex;flex-direction:column;gap:14px}
+.sline{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center}
+.sline .lab b{font-family:var(--display);font-weight:400;color:var(--sarson);font-size:18px}
+.sline .lab span{display:block;font-weight:600;font-size:13px}
+.shand{container-type:inline-size;display:flex;padding:6px 8px;border-radius:10px;background:#73532e;min-width:0;overflow:hidden}
+.shand .cd{width:9.6cqw;flex:none;margin-left:-2.9cqw}
+.shand .cd:first-child{margin-left:0}.shand .cd.gap{margin-left:-1.6cqw}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font:inherit;cursor:pointer;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;font-weight:600;font-size:13px}
+.pill[aria-pressed="true"]{border-color:var(--sarson);background:rgba(233,184,36,.18)}
+@media (max-width:560px){.sline{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <h1>महफ़िल की 12 गड्डियाँ</h1>
+    <p>मंज़ूरी के लिए पहला प्रीव्यू। हर गड्डी में डिब्बा, पीठ, इक्का, तस्वीर वाला पत्ता और नंबर वाला पत्ता है। किसी गड्डी पर टैप कीजिए, वही गड्डी नीचे चारपाई वाली मेज़ पर दिखेगी।</p>
+  </header>
+  <section class="tiles" id="tiles" aria-label="गड्डियाँ"></section>
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2 id="tblTitle">मेज़ पर</h2>
+    <p>आड़े फोन के नाप पर 13 पत्तों का हाथ: चारों रंग, दो अंकों वाला 10 और तस्वीर वाले पत्ते।</p>
+    <div class="pills" id="pills" aria-label="गड्डी चुनो"></div>
+    <div class="phone" id="phone"></div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2>वही हाथ, हर गड्डी में</h2>
+    <p>ऊपर से नीचे देखिए कि किस गड्डी के कोने सबसे जल्दी पढ़े जाते हैं।</p>
+    <div class="strip" id="strip"></div>
+  </section>
+</div>
+<script>
+(function(){
+const P={S:'M50 8C38 26 10 40 10 62c0 13 10 22 22 22c7 0 12-3 15-8c-1 9-4 15-9 18h24c-5-3-8-9-9-18c3 5 8 8 15 8c12 0 22-9 22-22C90 40 62 26 50 8z',
+ H:'M50 92C20 66 8 50 8 32C8 18 19 8 31 8c8 0 15 4 19 11c4-7 11-11 19-11c12 0 23 10 23 24c0 18-12 34-42 60z',
+ D:'M50 4L88 50L50 96L12 50z',
+ C:'M50 6a20 20 0 0 1 17.6 29.5A20 20 0 1 1 55 70c1 9 4 15 9 22H36c5-7 8-13 9-22A20 20 0 1 1 32.4 35.5A20 20 0 0 1 50 6z'};
+const isRed=s=>s==='H'||s==='D',RL={11:'J',12:'Q',13:'K',14:'A'};
+let uid=0;const U=()=>'u'+(++uid);
+const suit=(s,fill,x,y,w,extra)=>`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 100 100" overflow="visible"><path d="${P[s]}" fill="${fill}" ${extra||''}/></svg>`;
+// ---------- shared drawing bits ----------
+const rings=(cx,cy,r0,r1,n,col,w)=>Array.from({length:n},(_,i)=>`<circle cx="${cx}" cy="${cy}" r="${(r0+(r1-r0)*i/(n-1)).toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}"/>`).join('');
+const dots=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+const rnd=(seed=>()=>((seed=(seed*16807)%2147483647)/2147483647))(7);
+// ---------- court figure: double-ended bust, coloured by the deck ----------
+function bust(k,c){  // k: K,Q,J
+  const skin=c.skin||'#c98d62',sk2=c.sk2||'#a86f48',hair=c.hair||'#22180f';
+  const head=`<ellipse cx="50" cy="30" rx="11.5" ry="13.5" fill="${skin}"/><circle cx="46" cy="29" r="1.3" fill="${hair}"/><circle cx="54" cy="29" r="1.3" fill="${hair}"/><path d="M47 37q3 2 6 0" stroke="#7a3b2a" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+  const body=`<path d="M22 71c0-17 12-24 28-24s28 7 28 24z" fill="${c.cloth}"/><rect x="46" y="40" width="8" height="9" rx="3" fill="${sk2}"/>`;
+  if(k==='K')return body+`<path d="M50 49v22" stroke="${c.trim}" stroke-width="1.6"/>`+head+`<path d="M50 35c-3-3-7-3-10 1c-2 1-3 1-4-1c0 4 3 6 7 4c3-1 5-2 7-2s4 1 7 2c4 2 7 0 7-4c-1 2-2 2-4 1c-3-4-7-4-10-1z" fill="${c.mo||hair}"/><path d="M36 25c-3-14 5-20 14-20s17 6 14 20c-7-5-21-5-28 0z" fill="${c.hat}"/><path d="M39 19c7-5 15-5 22 0M42 12c5-4 11-4 16 0" stroke="${c.trim}" stroke-width="1.5" fill="none"/><path d="M63 19c4 3 6 10 4 17l-4-2z" fill="${c.hat}"/>`;
+  if(k==='Q')return `<path d="M30 71c-2-30 4-58 20-58s22 28 20 58z" fill="${c.hat}"/>`+body+head+`<path d="M38.5 30c-1-12 4-17 11.5-17s12.500 5 11.500 17c-2-7-6-9-11.500-9s-9.500 2-11.500 9z" fill="${hair}"/><circle cx="50" cy="22.500" r="1.300" fill="${c.red||'#c0222c'}"/><circle cx="38.700" cy="34" r="1.800" fill="${c.trim}"/><circle cx="61.300" cy="34" r="1.800" fill="${c.trim}"/><path d="M42 49q8 6 16 0" stroke="${c.trim}" stroke-width="1.600" fill="none"/>`;
+  return body+`<path d="M43 48l7 7l7-7" stroke="${c.trim}" stroke-width="2" fill="none"/>`+head+`<path d="M37.500 29c-2-15 5-21 12.500-21c9 0 15 6 12.500 21c-2-6-4-9-7-10c-6 3-12 3-16 1c-1 2-1.500 5-2 9z" fill="${hair}"/><path d="M37 21c6-6 20-6 26 0l-1 4c-7-4-17-4-24 0z" fill="${c.hat}"/>`;
+}
+function court(d,k,s){
+  const id=U(),col=isRed(s)?d.red:d.blk,c=d.court;
+  const half=`<g clip-path="url(#${id})">${bust(k,c)}${suit(s,col,24,7,11)}</g>`;
+  return `<defs><clipPath id="${id}"><rect x="20" y="4" width="60" height="67"/></clipPath><clipPath id="${id}f"><rect x="20" y="4" width="60" height="134" rx="3"/></clipPath></defs>
+  <g clip-path="url(#${id}f)" style="${c.filter?'filter:'+c.filter:''}"><rect x="20" y="4" width="60" height="134" fill="${c.bg}"/>${c.deco||''}${half}<g transform="rotate(180 50 71)">${half}</g></g>
+  <rect x="20" y="4" width="60" height="134" rx="3" fill="none" stroke="${c.frame||col}" stroke-width="1.1"/>${c.over||''}`;
+}
+// ---------- number pips ----------
+const PIPS={2:[[50,24],[50,118,1]],3:[[50,24],[50,71],[50,118,1]],4:[[37,24],[63,24],[37,118,1],[63,118,1]],5:[[37,24],[63,24],[50,71],[37,118,1],[63,118,1]],
+ 6:[[37,24],[63,24],[37,71],[63,71],[37,118,1],[63,118,1]],7:[[37,24],[63,24],[50,47],[37,71],[63,71],[37,118,1],[63,118,1]],
+ 8:[[37,24],[63,24],[50,47],[37,71],[63,71],[50,95,1],[37,118,1],[63,118,1]],9:[[37,22],[63,22],[37,54],[63,54],[50,71],[37,88,1],[63,88,1],[37,120,1],[63,120,1]],
+ 10:[[37,22],[63,22],[50,38],[37,54],[63,54],[37,88,1],[63,88,1],[50,104,1],[37,120,1],[63,120,1]]};
+function pips(d,r,s){const col=isRed(s)?d.red:d.blk,w=15;
+  return PIPS[r].map(([x,y,f])=>`<g ${f?`transform="rotate(180 ${x} ${y})"`:''}>${d.pip?d.pip(s,col,x-w/2,y-w/2,w):suit(s,col,x-w/2,y-w/2,w)}</g>`).join('');}
+// ---------- the 12 decks ----------
+const kraft='<filter id="kr"><feTurbulence baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .22 0"/></filter>';
+const D=[
+{id:'truck',no:'01',en:'Truck Ki Nazar',hi:'ट्रक की नज़र',blk:'#1b1b1f',red:'#d3222a',
+ face:()=>`<rect width="100" height="142" fill="#f6ecd6"/><rect x="3" y="3" width="94" height="136" rx="5" fill="none" stroke="#0f8a8a" stroke-width="1.4"/>${dots(15,i=>`<circle cx="${8+i*6}" cy="139" r="1.5" fill="${['#d3222a','#f2b705','#0f8a8a'][i%3]}"/><circle cx="${8+i*6}" cy="3" r="1.5" fill="${['#f2b705','#0f8a8a','#d3222a'][i%3]}"/>`)}`,
+ back:()=>{const eye=(x,y)=>`<path d="M${x-13} ${y}q13-12 26 0q-13 10-26 0z" fill="#fff" stroke="#1b1b1f" stroke-width="1.6"/><circle cx="${x}" cy="${y-.5}" r="5" fill="#7a3d12"/><circle cx="${x}" cy="${y-.5}" r="2.2" fill="#111"/><path d="M${x-15} ${y-7}q15-10 30 0" stroke="#1b1b1f" stroke-width="2" fill="none"/>`;
+  const lotus=(y,f)=>`<g transform="translate(50 ${y}) scale(1 ${f})">${[-40,-20,0,20,40].map(a=>`<path d="M0 0q-7-12 0-24q7 12 0 24z" fill="${a===0?'#e23a3a':'#f05a4a'}" stroke="#7a1414" stroke-width=".7" transform="rotate(${a})"/>`).join('')}<path d="M-18 2q18 10 36 0" stroke="#f2b705" stroke-width="3" fill="none"/></g>`;
+  return `<rect width="100" height="142" fill="#0f8a8a"/><rect x="4" y="4" width="92" height="134" rx="5" fill="none" stroke="#f2b705" stroke-width="2"/>${dots(13,i=>`<circle cx="${10+i*6.7}" cy="9" r="3" fill="${i%2?'#d3222a':'#f6ecd6'}"/><circle cx="${10+i*6.7}" cy="133" r="3" fill="${i%2?'#d3222a':'#f6ecd6'}"/>`)}${eye(30,60)}${eye(70,60)}${lotus(46,1)}${lotus(96,-1)}<path d="M8 71q10-8 16 0q-6 8-16 0zM92 71q-10-8-16 0q6 8 16 0z" fill="#f2b705"/>`;},
+ ace:s=>{const id=U();return `<defs><clipPath id="${id}"><path d="${P[s]}"/></clipPath></defs><svg x="18" y="39" width="64" height="64" viewBox="0 0 100 100"><path d="${P[s]}" fill="${isRed(s)?'#d3222a':'#0f8a8a'}"/><g clip-path="url(#${id})">${[-40,-20,0,20,40].map(a=>`<path d="M50 70q-9-16 0-32q9 16 0 32z" fill="#f2b705" stroke="#7a1414" transform="rotate(${a} 50 70)"/>`).join('')}</g><path d="${P[s]}" fill="none" stroke="#1b1b1f" stroke-width="2.5"/></svg>`;},
+ court:{bg:'#f6ecd6',cloth:'#fff7e6',trim:'#d3222a',hat:'#e23a3a',deco:'<path d="M20 4h60v10q-30 10-60 0z" fill="#0f8a8a"/><path d="M20 138h60v-10q-30-10-60 0z" fill="#0f8a8a"/>',frame:'#f2b705'},
+ box:{a:'#0f8a8a',b:'#0a6464',ink:'#f6ecd6'}},
+{id:'ragini',no:'02',en:'Ragini 78',hi:'रागिनी 78',blk:'#1a1a1a',red:'#b3242b',
+ face:()=>`<defs><pattern id="ht" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".5" fill="#8a6a3a" opacity=".35"/></pattern></defs><rect width="100" height="142" fill="#efe2c6"/><rect width="100" height="142" fill="url(#ht)"/>`,
+ back:()=>`<rect width="100" height="142" fill="#151515"/>${rings(50,71,16,66,26,'#2c2c2c',.9)}${rings(50,71,22,60,5,'#3d3d3d',.5)}<circle cx="50" cy="71" r="13" fill="#d99a1e"/><circle cx="50" cy="71" r="9" fill="none" stroke="#a8730f" stroke-width=".8"/><circle cx="50" cy="71" r="2" fill="#151515"/>`,
+ ace:s=>{const id=U();return `<defs><clipPath id="${id}"><path d="${P[s]}"/></clipPath></defs><svg x="18" y="39" width="64" height="64" viewBox="0 0 100 100"><path d="${P[s]}" fill="${isRed(s)?'#8f1c22':'#151515'}"/><g clip-path="url(#${id})">${rings(50,52,10,60,16,isRed(s)?'#c0444a':'#3a3a3a',1.6)}</g><circle cx="50" cy="52" r="9" fill="#d99a1e"/><circle cx="50" cy="52" r="1.8" fill="#151515"/></svg>`;},
+ court:{bg:'#efe2c6',cloth:'#2a2a2a',trim:'#b3242b',hat:'#b3242b',filter:'grayscale(.85) contrast(1.35)',over:'<rect x="20" y="4" width="60" height="134" rx="3" fill="url(#ht)"/>',frame:'#1a1a1a'},
+ box:{a:'#c9a877',b:'#a8875a',ink:'#2a1c10'}},
+{id:'khet',no:'03',en:'Khet 5:17',hi:'खेत 5:17',blk:'#1e2a1c',red:'#c23b22',
+ face:()=>`<rect width="100" height="142" fill="#f7f3e6"/>`,
+ back:()=>`<defs><pattern id="kf" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="13" height="13" fill="#e2b62c"/><rect x="13" width="13" height="13" fill="#3f7d3a"/><rect y="13" width="13" height="13" fill="#7fae3f"/><rect x="13" y="13" width="13" height="13" fill="#c9a227"/><path d="M0 3h13M0 7h13M0 11h13" stroke="#b8901a" stroke-width=".6"/><path d="M13 16h13M13 20h13M13 24h13" stroke="#a88515" stroke-width=".6"/></pattern></defs><rect width="100" height="142" fill="url(#kf)"/><path d="M48-2c-14 22 18 30 4 54s-20 30-4 52s8 30 2 40" stroke="#9fc9d9" stroke-width="5" fill="none"/><path d="M48-2c-14 22 18 30 4 54s-20 30-4 52s8 30 2 40" stroke="#5f93a8" stroke-width="1.2" fill="none"/>${[[22,30],[78,58],[26,96],[74,118]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#24552a"/>`).join('')}<rect x="2" y="2" width="96" height="138" rx="6" fill="none" stroke="#f7f3e6" stroke-width="2.5"/>`,
+ ace:s=>{const id=U();return `<defs><clipPath id="${id}"><path d="${P[s]}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c36a"/><stop offset=".4" stop-color="#fbe6b0"/><stop offset=".42" stop-color="#e2b62c"/><stop offset="1" stop-color="#3f7d3a"/></linearGradient></defs><svg x="16" y="37" width="68" height="68" viewBox="0 0 100 100"><g clip-path="url(#${id})"><rect width="100" height="100" fill="url(#${id}g)"/><circle cx="50" cy="38" r="9" fill="#fff3c4"/>${dots(7,i=>`<path d="M-10 ${50+i*8}q60 ${-6+i*2} 120 ${4-i}" stroke="${i%2?'#3f7d3a':'#c9a227'}" stroke-width="3.5" fill="none"/>`)}<path d="M60 100c-12-20 8-28-6-48" stroke="#9fc9d9" stroke-width="5" fill="none"/></g><path d="${P[s]}" fill="none" stroke="${isRed(s)?'#c23b22':'#1e2a1c'}" stroke-width="2.5"/></svg>`;},
+ court:{bg:'#fbe6b0',cloth:'#f7f3e6',trim:'#3f7d3a',hat:'#e2b62c',deco:'<circle cx="50" cy="71" r="20" fill="#f6c36a" opacity=".6"/>',frame:'#3f7d3a'},
+ box:{a:'#c8a56a',b:'#a98850',ink:'#2a2416'}},
+{id:'chaandi',no:'04',en:'Chaandi Ki Taksal',hi:'चाँदी की टकसाल',blk:'#2b2b2e',red:'#b3202a',
+ face:()=>`<rect width="100" height="142" fill="#ececea"/>`,
+ back:()=>{const pet=(cx,cy,r,n,l)=>dots(n,i=>`<ellipse cx="${cx}" cy="${cy-l}" rx="${r}" ry="${l}" fill="#bdbdbd" stroke="#f2f2f2" stroke-width=".7" transform="rotate(${i*360/n} ${cx} ${cy})"/>`);
+  return `<defs><linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e2e2"/><stop offset=".5" stop-color="#a5a5a5"/><stop offset="1" stop-color="#d0d0d0"/></linearGradient></defs><rect width="100" height="142" fill="url(#sv)"/><rect x="5" y="5" width="90" height="132" rx="5" fill="none" stroke="#f4f4f4" stroke-width="1"/><rect x="6.200" y="6.200" width="90" height="132" rx="5" fill="none" stroke="#6f6f6f" stroke-width="1"/><g style="filter:drop-shadow(.8px 1px 0 #5c5c5c)">${pet(50,71,5,12,13)}${pet(50,71,3,8,7)}<circle cx="50" cy="71" r="4" fill="#dcdcdc"/>${[[22,24],[78,24],[22,118],[78,118]].map(([x,y])=>pet(x,y,2.6,8,6)+`<circle cx="${x}" cy="${y}" r="2" fill="#e6e6e6"/>`).join('')}<path d="M50 30q-12 8 0 16q12-8 0-16zM50 96q-12 8 0 16q12-8 0-16z" fill="#c4c4c4" stroke="#f2f2f2" stroke-width=".7"/></g>`;},
+ ace:s=>{const g=U();return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0f0f0"/><stop offset=".5" stop-color="#9c9c9c"/><stop offset="1" stop-color="#dadada"/></linearGradient></defs><svg x="18" y="39" width="64" height="64" viewBox="0 0 100 100" style="filter:drop-shadow(1px 1.500px 0 #555)"><path d="${P[s]}" fill="url(#${g})" stroke="#f6f6f6" stroke-width="1.5"/>${dots(8,i=>`<ellipse cx="50" cy="42" rx="4" ry="9" fill="#c9c9c9" stroke="#f4f4f4" stroke-width=".8" transform="rotate(${i*45} 50 52)"/>`)}<circle cx="50" cy="52" r="4" fill="#e8e8e8"/></svg>`;},
+ court:{bg:'#e3e3e1',cloth:'#bdbdbd',trim:'#f4f4f4',hat:'#8e8e8e',filter:'grayscale(1) contrast(1.15) drop-shadow(.6px .8px 0 #666)',frame:'#8e8e8e'},
+ box:{a:'#4a4a4c',b:'#333335',ink:'#e6e6e6'}},
+{id:'saang',no:'05',en:'Saang Manch',hi:'सांग मंच',blk:'#2a1a12',red:'#a61b2b',
+ face:()=>`<rect width="100" height="142" fill="#f3e3c2"/><rect x="3" y="3" width="94" height="136" rx="5" fill="none" stroke="#c9972c" stroke-width="1.2"/>`,
+ back:()=>{const sc=(y,f,c)=>dots(6,i=>`<circle cx="${i*20}" cy="${y}" r="13" fill="${c}"/>`);
+  return `<rect width="100" height="142" fill="#7d1220"/>${sc(8,1,'#a61b2b')}${sc(24,1,'#8f1624')}${sc(134,1,'#a61b2b')}${sc(118,1,'#8f1624')}<path d="M50 40c-8 0-8 9-16 9c-8 0-9 10-9 22s1 22 9 22c8 0 8 9 16 9s8-9 16-9c8 0 9-10 9-22s-1-22-9-22c-8 0-8-9-16-9z" fill="#c9972c"/><path d="M50 46c-6 0-6 8-13 8c-6 0-7 8-7 17s1 17 7 17c7 0 7 8 13 8s6-8 13-8c6 0 7-8 7-17s-1-17-7-17c-7 0-7-8-13-8z" fill="#22386b"/><circle cx="50" cy="71" r="9" fill="#f2b84a"/>${dots(12,i=>`<path d="M${4+i*8} 0v142" stroke="#5e0d18" stroke-width=".7" opacity=".5"/>`)}`;},
+ ace:s=>{const id=U();return `<defs><clipPath id="${id}"><path d="${P[s]}"/></clipPath></defs><svg x="18" y="39" width="64" height="64" viewBox="0 0 100 100"><path d="${P[s]}" fill="${isRed(s)?'#a61b2b':'#2a1a12'}"/><g clip-path="url(#${id})">${dots(6,i=>`<circle cx="${i*20}" cy="14" r="14" fill="#c9972c" opacity=".9"/>`)}<path d="M50 34c-14 0-18 14-18 26v40h36V60c0-12-4-26-18-26z" fill="#22386b"/><circle cx="50" cy="60" r="8" fill="#f2b84a"/></g><path d="${P[s]}" fill="none" stroke="#c9972c" stroke-width="2"/></svg>`;},
+ court:{bg:'#22386b',cloth:'#f3e3c2',trim:'#c9972c',hat:'#d6336c',deco:'<path d="M20 4h60v14c-8 0-8 8-15 8s-7-8-15-8s-8 8-15 8s-7-8-15-8z" fill="#a61b2b"/><path d="M20 138h60v-14c-8 0-8-8-15-8s-7 8-15 8s-8-8-15-8s-7 8-15 8z" fill="#a61b2b"/><circle cx="50" cy="71" r="14" fill="#f2b84a" opacity=".8"/>',frame:'#c9972c'},
+ box:{a:'#7d1220',b:'#5e0d18',ink:'#f2d79a'}},
+{id:'bahi',no:'06',en:'Laal Bahi',hi:'लाल बही',blk:'#23265e',red:'#c0222c',
+ face:()=>`<rect width="100" height="142" fill="#f5eeda"/>${dots(17,i=>`<path d="M0 ${12+i*8}h100" stroke="#8fb0d6" stroke-width=".45"/>`)}<path d="M22 0v142" stroke="#e0868c" stroke-width=".6"/><path d="M78 0v142" stroke="#e0868c" stroke-width=".6"/>`,
+ back:()=>`<defs><pattern id="wv" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0h3M0 0v3" stroke="#7a161d" stroke-width=".7"/></pattern></defs><rect width="100" height="142" fill="#a3232b"/><rect width="100" height="142" fill="url(#wv)"/><path d="M50 6v130M6 71h88" stroke="#f3e9d2" stroke-width="2.2" stroke-dasharray="5 2.500"/><path d="M50 55l16 16l-16 16l-16-16z" fill="none" stroke="#f3e9d2" stroke-width="2.200" stroke-dasharray="4 2"/><path d="M50 62l9 9l-9 9l-9-9z" fill="#f3e9d2"/>${[[26,30],[74,30],[26,112],[74,112]].map(([x,y])=>dots(4,i=>`<path d="M${x-6} ${y}h12" stroke="#f3e9d2" stroke-width="1.6" stroke-dasharray="3 1.500" transform="rotate(${i*45} ${x} ${y})"/>`)).join('')}`,
+ ace:s=>{const c=isRed(s)?'#c0222c':'#23265e';return `<svg x="20" y="42" width="60" height="60" viewBox="0 0 100 100"><path d="${P[s]}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round"/><path d="${P[s]}" fill="none" stroke="${c}" stroke-width="1" transform="translate(2 1.500) rotate(1.500 50 50)" opacity=".8"/>${dots(9,i=>`<path d="M${22+i*7} ${30+((i*13)%9)}l${10+i} ${44-i*2}" stroke="${c}" stroke-width=".9" opacity=".55"/>`)}</svg><g font-family="Mukta,sans-serif" font-size="5.500" fill="#23265e"><text x="56" y="16">गेहूँ</text><text x="56" y="24">चारा</text><text x="56" y="32">गुड़</text><text x="84" y="16" text-anchor="end">12</text><text x="84" y="24" text-anchor="end">8</text><text x="84" y="32" text-anchor="end">4</text><path d="M54 34h32" stroke="#23265e" stroke-width=".6"/><text x="84" y="40.500" text-anchor="end" font-weight="800">24</text></g><path d="M22 118c14-10 30 8 54-6" stroke="${c}" stroke-width="1" fill="none"/>`;},
+ court:{bg:'#f5eeda',cloth:'#a3232b',trim:'#f3e9d2',hat:'#a3232b',filter:'sepia(.35)',deco:dots(17,i=>`<path d="M20 ${12+i*8}h60" stroke="#8fb0d6" stroke-width=".45"/>`),frame:'#a3232b'},
+ box:{a:'#a3232b',b:'#7a161d',ink:'#f3e9d2'}},
+{id:'baarish',no:'07',en:'Pehli Baarish',hi:'पहली बारिश',blk:'#17242c',red:'#8c2733',
+ face:()=>{let r='';for(let i=0;i<38;i++){const x=rnd()*96+2,y=rnd()*138+2,s=rnd()*1.6+.6;r+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${s.toFixed(1)}" ry="${(s*1.25).toFixed(1)}" fill="#fff" opacity=".55"/><ellipse cx="${x.toFixed(1)}" cy="${(y+.4).toFixed(1)}" rx="${(s*.8).toFixed(1)}" ry="${s.toFixed(1)}" fill="#7f97a3" opacity=".35"/>`;}
+  return `<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6e0e3"/><stop offset=".6" stop-color="#b4c3c9"/><stop offset="1" stop-color="#ccd8dc"/></linearGradient></defs><rect width="100" height="142" fill="url(#gl)"/>${r}`;},
+ back:()=>{let r='';for(let i=0;i<16;i++){const x=4+i*6.1;r+=`<path d="M${x} 0c${(rnd()*8-4).toFixed(1)} 30 ${(rnd()*8-4).toFixed(1)} 40 ${(rnd()*6-3).toFixed(1)} 71s${(rnd()*8-4).toFixed(1)} 40 0 71" stroke="${i%2?'#dfe9ec':'#5b717c'}" stroke-width="${(rnd()*1.4+.5).toFixed(1)}" fill="none" opacity=".75"/>`;}
+  for(let i=0;i<30;i++){const x=rnd()*96+2,y=rnd()*138+2,s=rnd()*1.8+.7;r+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${s.toFixed(1)}" ry="${(s*1.3).toFixed(1)}" fill="#eef4f6" opacity=".7"/>`;}
+  return `<defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fa3ad"/><stop offset=".5" stop-color="#5f7783"/><stop offset="1" stop-color="#9db0b8"/></linearGradient></defs><rect width="100" height="142" fill="url(#gb)"/>${r}<path d="M50 44c-10 14-10 40 0 54c10-14 10-40 0-54z" fill="none" stroke="#e8f0f2" stroke-width="1.2" opacity=".7"/>`;},
+ ace:s=>`<svg x="18" y="39" width="64" height="64" viewBox="0 0 100 100" style="filter:blur(.6px)"><path d="${P[s]}" fill="${isRed(s)?'#8c2733':'#31434d'}" opacity=".72"/></svg>${dots(10,i=>`<ellipse cx="${28+((i*37)%46)}" cy="${48+((i*23)%46)}" rx="1.600" ry="2.100" fill="#fff" opacity=".75"/>`)}`,
+ court:{bg:'#b9c8cd',cloth:'#5f7783',trim:'#e8f0f2',hat:'#31434d',filter:'saturate(.45) contrast(1.05)',over:dots(12,i=>`<ellipse cx="${24+((i*29)%52)}" cy="${10+((i*41)%120)}" rx="1.300" ry="1.800" fill="#fff" opacity=".7"/>`),frame:'#31434d'},
+ box:{a:'#3b4a52',b:'#2a363c',ink:'#dfe9ec'}},
+{id:'kumhar',no:'08',en:'Kumhar Ki Mohar',hi:'कुम्हार की मोहर',blk:'#5a2412',red:'#c0481f',
+ face:()=>`<rect width="100" height="142" fill="#f1dfc9"/>${dots(40,i=>`<circle cx="${(rnd()*100).toFixed(1)}" cy="${(rnd()*142).toFixed(1)}" r=".5" fill="#b98a66" opacity=".5"/>`)}`,
+ back:()=>`<rect width="100" height="142" fill="#c0592f"/>${dots(9,i=>`<path d="M${i*11.500} 3l5.700 10l5.700-10z" fill="#f1dfc9"/><path d="M${i*11.500} 139l5.700-10l5.700 10z" fill="#f1dfc9"/>`)}<g style="filter:drop-shadow(.8px 1px 0 #7a2f12)"><circle cx="50" cy="71" r="36" fill="#cf6a3c" stroke="#e59a70" stroke-width="1.2"/>${dots(16,i=>`<path d="M50 71L${(50+35*Math.cos(i*Math.PI/8)).toFixed(1)} ${(71+35*Math.sin(i*Math.PI/8)).toFixed(1)}" stroke="#a84823" stroke-width="2.2"/>`)}${rings(50,71,6,20,4,'#e59a70',1.3)}<circle cx="50" cy="71" r="4" fill="#a84823"/></g>`,
+ ace:s=>`<svg x="18" y="39" width="64" height="64" viewBox="0 0 100 100" style="filter:drop-shadow(1px 1.400px 0 #7a2f12)"><path d="${P[s]}" fill="${isRed(s)?'#c0592f':'#8a3b1c'}" stroke="#e7a37c" stroke-width="1.5"/>${rings(50,52,5,17,3,'#e7a37c',1.6)}${dots(8,i=>`<path d="M50 52L${(50+17*Math.cos(i*Math.PI/4)).toFixed(1)} ${(52+17*Math.sin(i*Math.PI/4)).toFixed(1)}" stroke="#e7a37c" stroke-width="1.2"/>`)}</svg>`,
+ court:{bg:'#e9cdb0',cloth:'#c0592f',trim:'#f1dfc9',hat:'#a84823',filter:'sepia(1) saturate(2.1) hue-rotate(-14deg) contrast(1.05)',deco:dots(6,i=>`<path d="M${20+i*10} 4l5 8l5-8z" fill="#c0592f"/><path d="M${20+i*10} 138l5-8l5 8z" fill="#c0592f"/>`),frame:'#a84823'},
+ box:{a:'#c0592f',b:'#96411f',ink:'#f6e6d2'}},
+{id:'baoli',no:'09',en:'Baoli',hi:'बावड़ी',blk:'#3a2c1a',red:'#a8432a',
+ face:()=>`<rect width="100" height="142" fill="#f4ead4"/>`,
+ back:()=>`<rect width="100" height="142" fill="#b8925a"/>${dots(9,i=>{const o=3+i*5,c=['#c9a56c','#a98248','#d6b580','#9a743e'][i%4];return `<rect x="${o}" y="${o*1.3}" width="${100-2*o}" height="${142-2.6*o}" fill="${c}" stroke="#7d5c2e" stroke-width=".5"/>`;})}<rect x="46" y="60" width="8" height="22" fill="#1f8f8a"/>${dots(9,i=>{const o=3+i*5;return `<path d="M${o} ${o*1.3+3}h${100-2*o}" stroke="#e6cfa0" stroke-width=".5"/>`;})}${[[18,24],[82,24],[18,118],[82,118]].map(([x,y])=>`<path d="M${x-4} ${y+5}v-6a4 4 0 0 1 8 0v6z" fill="#5c4322"/>`).join('')}`,
+ ace:s=>{const id=U();return `<defs><clipPath id="${id}"><path d="${P[s]}"/></clipPath></defs><svg x="16" y="37" width="68" height="68" viewBox="0 0 100 100"><g clip-path="url(#${id})"><rect width="100" height="100" fill="#b8925a"/>${dots(7,i=>{const o=i*6.5;return `<rect x="${o}" y="${o}" width="${100-2*o}" height="${100-2*o}" fill="${['#c9a56c','#a98248','#d6b580','#9a743e'][i%4]}" stroke="#7d5c2e" stroke-width=".8"/>`;})}<rect x="42" y="40" width="16" height="22" fill="#1f8f8a"/></g><path d="${P[s]}" fill="none" stroke="${isRed(s)?'#a8432a':'#3a2c1a'}" stroke-width="2.5"/></svg>`;},
+ court:{bg:'#d6b580',cloth:'#f4ead4',trim:'#1f8f8a',hat:'#a8432a',filter:'sepia(.45)',deco:dots(5,i=>`<rect x="${20+i*3}" y="${62+i*1.800}" width="${60-i*6}" height="${18-i*3.600}" fill="none" stroke="#9a743e" stroke-width=".7"/>`),frame:'#7d5c2e'},
+ box:{a:'#c9a56c',b:'#a98248',ink:'#3a2c1a'}},
+{id:'choodi',no:'10',en:'Choodi Bazaar',hi:'चूड़ी बाज़ार',blk:'#2a1030',red:'#c2185b',
+ face:()=>`<rect width="100" height="142" fill="#f6ecdf"/>`,
+ back:()=>{const b=(cx,cy,r,c)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="6.5" opacity=".88"/><circle cx="${cx}" cy="${cy}" r="${r+2}" fill="none" stroke="#fff" stroke-width=".7" opacity=".5"/>`;
+  return `<rect width="100" height="142" fill="#3a1238"/>${b(28,30,22,'#d81b7a')}${b(72,30,22,'#e0a11b')}${b(50,71,26,'#1f9d57')}${b(28,112,22,'#e0a11b')}${b(72,112,22,'#d81b7a')}${b(50,20,14,'#1f9d57')}${b(50,122,14,'#d81b7a')}<rect x="2" y="2" width="96" height="138" rx="6" fill="none" stroke="#f6ecdf" stroke-width="1.6"/>`;},
+ ace:s=>{const id=U();return `<defs><clipPath id="${id}"><path d="${P[s]}"/></clipPath></defs><svg x="18" y="39" width="64" height="64" viewBox="0 0 100 100"><path d="${P[s]}" fill="#3a1238"/><g clip-path="url(#${id})">${[['#d81b7a',30,40,22],['#e0a11b',68,44,22],['#1f9d57',50,70,24]].map(([c,x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="7"/><circle cx="${x}" cy="${y}" r="${r+2.500}" fill="none" stroke="#fff" stroke-width=".8" opacity=".5"/>`).join('')}</g><path d="${P[s]}" fill="none" stroke="${isRed(s)?'#c2185b':'#2a1030'}" stroke-width="2.5"/></svg>`;},
+ court:{bg:'#f6ecdf',cloth:'#f6ecdf',trim:'#2a1030',hat:'#f6ecdf',skin:'#f6ecdf',sk2:'#e8dccb',deco:[['#d81b7a',50,71,17],['#1f9d57',44,66,15],['#e0a11b',56,76,15]].map(([c,x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="4.500" opacity=".9"/>`).join(''),filter:'drop-shadow(0 0 .4px #2a1030) drop-shadow(0 0 .4px #2a1030)',frame:'#2a1030'},
+ box:{a:'#3a1238',b:'#28092a',ink:'#f2c9e0'}},
+{id:'grahan',no:'11',en:'Suraj Grahan',hi:'सूरज ग्रहण',blk:'#f1e9d2',red:'#ff7a45',dark:1,
+ face:()=>`<rect width="100" height="142" fill="#0d0d11"/>${dots(34,i=>`<circle cx="${(rnd()*100).toFixed(1)}" cy="${(rnd()*142).toFixed(1)}" r="${(rnd()*.5+.2).toFixed(2)}" fill="#fff" opacity=".6"/>`)}<rect x="1.500" y="1.500" width="97" height="139" rx="6" fill="none" stroke="#e9dcc0" stroke-width=".8" opacity=".7"/>`,
+ back:()=>`<defs><radialGradient id="co"><stop offset=".55" stop-color="#000"/><stop offset=".6" stop-color="#fff6e0"/><stop offset=".68" stop-color="#ffb37a" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a4a" stop-opacity="0"/></radialGradient></defs><rect width="100" height="142" fill="#08080b"/>${dots(60,i=>`<circle cx="${(rnd()*100).toFixed(1)}" cy="${(rnd()*142).toFixed(1)}" r="${(rnd()*.5+.2).toFixed(2)}" fill="#fff" opacity=".7"/>`)}<circle cx="50" cy="71" r="42" fill="url(#co)"/><circle cx="50" cy="71" r="23.500" fill="#050507"/><rect x="2" y="2" width="96" height="138" rx="6" fill="none" stroke="#e9dcc0" stroke-width="1"/>`,
+ ace:s=>`<svg x="18" y="39" width="64" height="64" viewBox="0 0 100 100" overflow="visible" style="filter:drop-shadow(0 0 2.500px #ffe9c7) drop-shadow(0 0 6px ${isRed(s)?'#ff7a45':'#ffb37a'})"><path d="${P[s]}" fill="#050507" stroke="#fff3dc" stroke-width="1.2"/></svg>`,
+ court:{bg:'#0d0d11',cloth:'#1c1c24',trim:'#ffb37a',hat:'#2a2a36',skin:'#3a2f2a',sk2:'#2a211d',hair:'#000',mo:'#000',filter:'drop-shadow(0 0 1.200px #ffcf9e)',deco:'<circle cx="50" cy="71" r="22" fill="none" stroke="#ffb37a" stroke-width="1" opacity=".8"/>',frame:'#e9dcc0'},
+ pip:(s,col,x,y,w)=>suit(s,isRed(s)?'#ff7a45':'#0d0d11',x,y,w,isRed(s)?'':'stroke="#f1e9d2" stroke-width="7"'),
+ box:{a:'#111116',b:'#07070a',ink:'#ffb37a'}},
+{id:'patang',no:'12',en:'Patangbaazi',hi:'पतंगबाज़ी',blk:'#1d2b4f',red:'#e23a3a',
+ face:()=>`<rect width="100" height="142" fill="#f9efe0"/>`,
+ back:()=>{let r='';for(let j=0;j<4;j++)for(let i=0;i<3;i++){const x=16+i*34+(j%2?17:0)-8,y=12+j*40,c=(i+j)%2?'#f2b01e':'#e2408a';r+=`<path d="M${x} ${y-16}l13 16l-13 20l-13-20z" fill="${c}" stroke="#fff" stroke-width=".6"/><path d="M${x} ${y-16}v36M${x-13} ${y}h26" stroke="#8a5a1a" stroke-width=".5"/><path d="M${x} ${y+20}l-2.500 4h5z" fill="#ff7a2f"/>`;}
+  return `<rect width="100" height="142" fill="#3aa0d8"/>${dots(8,i=>`<path d="M${-20+i*18} 0l60 142" stroke="#fff" stroke-width=".35" opacity=".6"/>`)}${r}<rect x="2" y="2" width="96" height="138" rx="6" fill="none" stroke="#f9efe0" stroke-width="2"/>`;},
+ ace:s=>{const id=U(),c=isRed(s)?'#e23a3a':'#1d2b4f';return `<defs><clipPath id="${id}"><path d="${P[s]}"/></clipPath></defs><svg x="18" y="34" width="64" height="64" viewBox="0 0 100 100"><path d="${P[s]}" fill="${c}"/><g clip-path="url(#${id})"><path d="M50 0v100M0 50h100" stroke="#c9a15a" stroke-width="2"/><path d="M0 0l50 50l50-50M0 100l50-50l50 50" fill="#fff" opacity=".13"/><path d="M0 50q50-34 100 0" stroke="#c9a15a" stroke-width="1.5" fill="none"/></g></svg><path d="M50 97c-8 8 8 12 0 20s6 10 0 16" stroke="#f2b01e" stroke-width="2" fill="none"/><path d="M50 109l-6 3l6 2zM50 123l6 3l-6 2z" fill="#e2408a"/>`;},
+ court:{bg:'#bfe3f5',cloth:'#f2b01e',trim:'#e2408a',hat:'#e2408a',deco:'<path d="M28 60l8 10l-8 12l-8-12z" fill="#e23a3a" transform="translate(40 -40)"/><path d="M62 20l6 8l-6 10l-6-10z" fill="#f2b01e" transform="translate(-36 86)"/>',frame:'#1d2b4f'},
+ box:{a:'#e2408a',b:'#b82f6e',ink:'#fff3d6',tri:1}}
+];
+// ---------- card + box renderers ----------
+const ixHTML=(d,r,s)=>{const col=isRed(s)?d.red:d.blk,t=RL[r]||r;const g=`<svg viewBox="0 0 100 100"><path d="${P[s]}" fill="${d.dark&&!isRed(s)?'#0d0d11':col}" ${d.dark&&!isRed(s)?`stroke="${d.blk}" stroke-width="9"`:''}/></svg>`;
+  return `<span class="ix${r===10?' ten':''}" style="color:${col}">${t}${g}</span><span class="ix b${r===10?' ten':''}" style="color:${col}">${t}${g}</span>`;};
+function cardFace(d,r,s,cls){uid+=1;const mid=r===14?d.ace(s):r>=11?court(d,RL[r],s):pips(d,r,s);
+  return `<div class="cd ${cls||''}" role="img" aria-label="${d.hi} ${RL[r]||r}"><svg viewBox="0 0 100 142" preserveAspectRatio="none">${d.face()}${mid}</svg>${ixHTML(d,r,s)}</div>`;}
+const cardBack=(d,cls)=>`<div class="cd ${cls||''}" role="img" aria-label="${d.hi} पीठ"><svg viewBox="0 0 100 142" preserveAspectRatio="none">${d.back()}</svg></div>`;
+function boxHTML(d){const b=d.box;
+  return `<div class="box" role="img" aria-label="${d.hi} डिब्बा"><svg viewBox="0 0 100 150"><path d="M88 14l8 8v122l-8 4z" fill="${b.b}"/><rect x="6" y="14" width="82" height="134" rx="2" fill="${b.a}"/><path d="M6 14l8-8h82l-8 8z" fill="${b.b}" opacity=".8"/><path d="M6 34h82" stroke="${b.b}" stroke-width="1"/>
+  <svg x="14" y="42" width="66" height="94" viewBox="0 0 100 142" preserveAspectRatio="xMidYMid slice"><g clip-path="inset(0 round 6px)">${d.back()}</g></svg><rect x="14" y="42" width="66" height="94" rx="3" fill="none" stroke="${b.ink}" stroke-width=".8" opacity=".7"/>
+  <text x="47" y="27" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-weight="700" font-size="9" letter-spacing="1.600" fill="${b.ink}">MEHFIL</text><text x="47" y="146" text-anchor="middle" font-family="Mukta,sans-serif" font-size="4.600" fill="${b.ink}" opacity=".8">${d.no} · ${d.en}</text></svg></div>`;}
+// ---------- page ----------
+const HAND=[['S',14],['S',13],['S',10],['S',7],['S',3],['H',12],['H',10],['H',6],['H',2],['C',11],['C',9],['D',14],['D',8]];
+const sample={truck:['S',13],ragini:['H',12],khet:['C',11],chaandi:['D',13],saang:['C',13],bahi:['H',11],baarish:['S',12],kumhar:['D',12],baoli:['C',13],choodi:['H',12],grahan:['S',13],patang:['D',11]};
+const aceOf={truck:'S',ragini:'S',khet:'S',chaandi:'D',saang:'H',bahi:'H',baarish:'S',kumhar:'D',baoli:'C',choodi:'H',grahan:'S',patang:'D'};
+const numOf={truck:['H',7],ragini:['S',9],khet:['D',10],chaandi:['C',8],saang:['D',6],bahi:['S',10],baarish:['H',5],kumhar:['C',9],baoli:['H',8],choodi:['S',10],grahan:['H',10],patang:['S',7]};
+const handHTML=d=>HAND.map(([s,r],i)=>cardFace(d,r,s,i&&HAND[i-1][0]!==s?'gap':'')).join('');
+let cur=0;
+document.getElementById('tiles').innerHTML=D.map((d,i)=>`<button class="tile" type="button" data-i="${i}" aria-pressed="${i===cur}"><span class="nm"><b>${d.no}</b><span>${d.hi}</span><small>${d.en}</small></span>
+  <span class="row5"><figure>${boxHTML(d)}<figcaption>डिब्बा</figcaption></figure><figure>${cardBack(d)}<figcaption>पीठ</figcaption></figure><figure>${cardFace(d,14,aceOf[d.id])}<figcaption>इक्का</figcaption></figure><figure>${cardFace(d,sample[d.id][1],sample[d.id][0])}<figcaption>तस्वीर</figcaption></figure><figure>${cardFace(d,numOf[d.id][1],numOf[d.id][0])}<figcaption>नंबर</figcaption></figure></span></button>`).join('');
+document.getElementById('pills').innerHTML=D.map((d,i)=>`<button class="pill" type="button" data-i="${i}" aria-pressed="${i===cur}">${d.no} ${d.hi}</button>`).join('');
+document.getElementById('strip').innerHTML=D.map(d=>`<div class="sline"><div class="lab"><b>${d.no}</b><span>${d.hi}</span></div><div class="shand">${handHTML(d)}</div></div>`).join('');
+function show(i,scroll){cur=i;const d=D[i];
+  document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+  document.getElementById('tblTitle').textContent='मेज़ पर: '+d.no+' '+d.hi;
+  const mini=()=>cardBack(d,'mini');
+  document.getElementById('phone').innerHTML=`<div class="tbl"><div class="opp t">${mini()}<span>सतबीर</span></div><div class="opp l">${mini()}<span>बलवान</span></div><div class="opp r">${mini()}<span>रामफल</span></div>
+    <div class="trick"><div style="position:absolute;left:-9cqw;top:-1cqw;transform:rotate(-7deg)">${cardFace(d,9,'H')}</div><div style="position:absolute;left:-3.800cqw;top:-4cqw;transform:rotate(3deg)">${cardFace(d,13,'H')}</div><div style="position:absolute;left:1.800cqw;top:-.5cqw;transform:rotate(9deg)">${cardFace(d,4,'S')}</div></div></div>
+    <div class="hand">${handHTML(d)}</div>`;
+  document.querySelectorAll('#phone .trick .cd').forEach(c=>c.style.width='7.6cqw');
+  if(scroll)document.getElementById('tblTitle').scrollIntoView({behavior:'smooth',block:'start'});
+  try{localStorage.setItem('mehfilDeckPick',i);}catch(e){}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i,b.classList.contains('tile'));});
+let st=0;try{st=+localStorage.getItem('mehfilDeckPick')||0;}catch(e){}
+show(Math.min(st,D.length-1),false);
+})();
+</script>
