@@ -221,6 +221,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .swatches button{border:2px solid var(--line);border-radius:10px;background:rgba(255,255,255,.05);color:var(--text);font-size:13px;font-weight:600;padding:5px 10px;min-height:34px}
 .swatches button[aria-pressed="true"]{border-color:var(--sarson);background:rgba(233,184,36,.18)}
 
+.toss.bullet{font-size:26px;color:#ffd24a;text-shadow:0 0 6px #ff9a1a;transition-timing-function:linear}
+.av.kala svg,.av.kala img{filter:brightness(.12) contrast(1.4);transition:filter .2s}
+.av svg,.av img{transition:filter 1.2s}
+.shake{animation:shake .42s}
+@keyframes shake{20%{translate:-6px 3px}40%{translate:6px -4px}60%{translate:-4px -2px}80%{translate:3px 3px}}
+
 /* panels */
 .ov{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(6,22,21,.72);border-radius:18px;padding:10px;overflow:auto}
 .panel{background:var(--ink);border:1px solid var(--sarson);border-radius:14px;padding:16px;width:min(100%,360px);display:flex;flex-direction:column;gap:12px;text-align:center}
@@ -417,24 +423,32 @@ const MEME={
   tomato:()=>{noise(.16,420,.5,.8);slide(300,70,.22,.2,0,'sine');},                              // गीला छपाक
   chappal:()=>{noise(.05,2400,.8,.9);noise(.07,700,.6,.7,.02);noise(.05,2400,.8,.7,.16);},        // चटाक-चटाक
   egg:()=>{noise(.03,5000,2,.6);noise(.14,600,.5,.6,.03);},                                       // कड़क, फिर छप
-  flower:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,.22,.09,i*.07));},                        // मीठी घंटियाँ
-  laugh:()=>{for(let i=0;i<6;i++)slide(520-i*18,380-i*18,.09,.12,i*.11,'square');},               // हा-हा-हा
+  gulab:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,.22,.09,i*.07));},                        // मीठी घंटियाँ
+  goli:()=>{noise(.05,3200,.6,1);slide(900,120,.16,.2,0,'square');},                               // ठाँय
+  bomb:()=>{slide(1400,500,.5,.07,0,'sine');noise(.5,90,.5,1,.5);noise(.25,900,.4,.7,.5);},        // सीटी, फिर धमाका
+  kala:()=>{noise(.3,300,.5,.7);slide(260,90,.35,.14,0,'sine');},                                   // छपाक, स्याही
   cut:()=>{[392,370,311].forEach((f,i)=>slide(f,f*.97,i===2?.6:.22,.16,i*.24));},                 // तान-तान-ताsन
   minus:()=>{[311,293,277,247].forEach((f,i)=>slide(f,f*(i===3?.8:.96),i===3?.7:.3,.16,i*.32));}, // वा-वा-वा-वाss
+  shuffle:()=>SFX.riffle(12),
   deal:()=>{slide(300,1400,.16,.07,0,'sine');noise(.09,1800,.8,.4);},                             // सर्र
   wait:()=>{for(let k=0;k<16;k++)noise(.05,110+k*4,.9,.9,k*.045);                              // खर्राटा: खर्रर्र…
     [0,1,2,3,4].forEach(k=>slide(1150-k*70,820-k*60,.11,.1,.85+k*.14,'sine'));}           // …फिर सीटी: पि-पि-पि-पि-पि
 };
 const memeFile={};
+function memeLoad(ev){                           // फ़ाइल पहले से तैयार रखो ताकि पहली बार में ही बजे
+  if(memeFile[ev]!==undefined)return;memeFile[ev]=null;
+  try{const a=new Audio('sounds/pro/'+ev+'.mp3');a.preload='auto';a.addEventListener('canplaythrough',()=>{memeFile[ev]=a;},{once:true});a.load();}catch(e){}
+}
 function meme(ev){                               // सही लौटाए तो साधारण आवाज़ नहीं बजेगी
   if(!proOn||!soundOn||!MEME[ev])return false;
-  if(memeFile[ev]===undefined){const a=new Audio('sounds/pro/'+ev+'.mp3');a.preload='auto';memeFile[ev]=null;
-    a.addEventListener('canplaythrough',()=>{memeFile[ev]=a;},{once:true});a.addEventListener('error',()=>{memeFile[ev]=null;},{once:true});}
-  const f=memeFile[ev];
-  if(f){try{f.currentTime=0;f.play();}catch(e){MEME[ev]();}}else MEME[ev]();
+  memeLoad(ev);const f=memeFile[ev];
+  if(f){try{f.currentTime=0;const pr=f.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(e){MEME[ev]();}}else MEME[ev]();
   return true;
 }
-const TOSSEV={'🍅':'tomato','🩴':'chappal','🥚':'egg','💐':'flower','😂':'laugh'};
+if(proOn)Object.keys(MEME).forEach(memeLoad);
+// फेंकने की चीज़ें: ev = आवाज़ का नाम, fly = उड़ता हुआ निशान, hit = लगने पर निशान
+const THROW={'🍅':{ev:'tomato',n:'टमाटर'},'🔫':{ev:'goli',n:'गोली',fly:'•',hit:'💥',ms:170},'💣':{ev:'bomb',n:'बम',hit:'💥',shake:1},
+  '🩴':{ev:'chappal',n:'चप्पल'},'🌹':{ev:'gulab',n:'गुलाब'},'🥚':{ev:'egg',n:'अंडा',hit:'🍳'},'🖤':{ev:'kala',n:'मुँह काला',fly:'⚫',kala:1}};
 
 /* ---------- shuffle + deal animation ---------- */
 const NB=12;$('deck').innerHTML='<div class="back"></div>'.repeat(NB);
@@ -449,7 +463,7 @@ async function shuffleAnim(){
     cs.forEach((c,i)=>{const L=i<NB/2;c.style.transition='transform .2s ease-out';c.style.transform=`translate(${L?-W*.62:W*.62}px,${-(i%(NB/2))*.8}px) rotate(${L?-7:7}deg)`;});
     await sleep(240);
     // रिफ़ल: दोनों तरफ से बारी-बारी एक-एक पत्ता बीच में गिरता है
-    SFX.riffle(NB);
+    if(!(r===0&&meme('shuffle'))&&!(r===1&&proOn&&soundOn))SFX.riffle(NB);
     for(let k=0;k<NB;k++){const c=cs[k%2?NB/2+(k>>1):(k>>1)];c.style.transition='transform .11s ease-in';c.style.zIndex=k+1;c.style.transform=`translate(0,${-k*.9}px)`;await sleep(42);}
     await sleep(130);
     // थपथपाकर गड्डी बराबर करना
@@ -601,17 +615,23 @@ async function main(){
 }
 
 /* ---------- देसी मस्ती: टमाटर, चप्पल वगैरह ---------- */
-const TOSS=['🍅','🩴','🥚','💐','😂'],TAUNT=['चाल दे भाई!','सो गया के?','रै जल्दी कर!','पत्ता गेर दे!','घणा मत सोच!'];
+const TOSS=['🍅','🔫','💣','🩴','🌹','🥚','🖤'],TAUNT=['चाल दे भाई!','सो गया के?','रै जल्दी कर!','पत्ता गेर दे!','घणा मत सोच!'];
 let armed='🍅';
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const seatEl=p=>p?$('s'+p):$('meinfo');
 function toss(from,to,em){
-  const a=seatEl(from).getBoundingClientRect(),b=seatEl(to).getBoundingClientRect(),t=seatEl(to);
-  const f=document.createElement('div');f.className='toss';f.textContent=em;
+  const T=THROW[em]||{},a=seatEl(from).getBoundingClientRect(),b=seatEl(to).getBoundingClientRect(),t=seatEl(to),ms=reduced?30:(T.ms||560);
+  const f=document.createElement('div');f.className='toss'+(T.fly==='•'?' bullet':'');f.textContent=T.fly||em;f.style.transitionDuration=ms+'ms';
   f.style.left=(a.left+a.width/2-16)+'px';f.style.top=(a.top+a.height/2-16)+'px';
   document.body.appendChild(f);f.getBoundingClientRect();
-  f.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) rotate(540deg)`;
-  setTimeout(()=>{if(!meme(TOSSEV[em]))SFX.splat();f.classList.add('splat');t.classList.add('hit');setTimeout(()=>{f.remove();t.classList.remove('hit');},520);},reduced?30:560);
+  f.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) rotate(${T.fly?0:540}deg)`;
+  setTimeout(()=>{
+    if(!meme(T.ev))SFX.splat();
+    if(T.hit)f.textContent=T.hit;f.classList.remove('bullet');f.classList.add('splat');t.classList.add('hit');
+    if(T.shake&&!reduced){$('table').classList.add('shake');setTimeout(()=>$('table').classList.remove('shake'),450);}
+    if(T.kala){const av=$('av'+to);av.classList.add('kala');clearTimeout(av._k);av._k=setTimeout(()=>av.classList.remove('kala'),4500);}   // कुछ देर मुँह काला रहता है
+    setTimeout(()=>{f.remove();t.classList.remove('hit');},520);
+  },ms);
 }
 function bubble(p,text){
   const r=seatEl(p).getBoundingClientRect(),b=document.createElement('div');b.className='bubble';b.textContent=text;
@@ -620,13 +640,13 @@ function bubble(p,text){
 }
 function aiMasti(){
   const f=1+Math.floor(Math.random()*3);let t=Math.floor(Math.random()*4);if(t===f)t=0;
-  toss(f,t,pick(TOSS.slice(0,3)));if(t===0)bubble(f,pick(TAUNT));
+  toss(f,t,pick(['🍅','🩴','🥚','🌹']));if(t===0)bubble(f,pick(TAUNT));
 }
-$('tray').innerHTML='<span>चुनो, फिर खिलाड़ी पर टैप करो:</span>'+TOSS.map(e=>`<button type="button" data-e="${e}" aria-pressed="${e===armed}" aria-label="${e} चुनो">${e}</button>`).join('');
+$('tray').innerHTML='<span>चुनो, फिर खिलाड़ी पर टैप करो:</span>'+TOSS.map(e=>`<button type="button" data-e="${e}" aria-pressed="${e===armed}" aria-label="${THROW[e].n} चुनो" title="${THROW[e].n}">${e}</button>`).join('');
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;armed=b.dataset.e;
   $('tray').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
 [1,2,3].forEach(p=>$('s'+p).addEventListener('click',()=>{toss(0,p,armed);
-  if(Math.random()<.5)setTimeout(()=>{toss(p,0,pick(TOSS.slice(0,3)));bubble(p,pick(['ठहर जा!','ले तू भी!','रै के करै सै!']));},900);}));
+  if(Math.random()<.5)setTimeout(()=>{toss(p,0,pick(['🍅','🩴','🥚','🖤']));bubble(p,pick(['ठहर जा!','ले तू भी!','रै के करै सै!']));},900);}));
 
 $('hand').addEventListener('click',e=>{
   const b=e.target.closest('button[data-id]');if(!b||!awaiting)return;
@@ -703,8 +723,8 @@ function openSettings(first){
     $('panel2').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.name=$('pname')?$('pname').value:st.name;
       if(b.dataset.av){st.av=b.dataset.av;st.photo='';draw();}
       else if(b.dataset.table){setTable(b.dataset.table);draw();}
-      else if(b.dataset.pro){proOn=b.dataset.pro==='1';try{localStorage.setItem('mehfilPro',proOn?'1':'0');}catch(err){}draw();}
-      else if(b.dataset.try){const was=proOn;proOn=true;Object.keys(MEME).forEach((k,i)=>setTimeout(()=>{const w=proOn;proOn=true;meme(k);proOn=w;},i*1700));proOn=was;}
+      else if(b.dataset.pro){proOn=b.dataset.pro==='1';if(proOn)Object.keys(MEME).forEach(memeLoad);try{localStorage.setItem('mehfilPro',proOn?'1':'0');}catch(err){}draw();}
+      else if(b.dataset.try){const was=proOn;proOn=true;Object.keys(MEME).forEach(memeLoad);Object.keys(MEME).forEach((k,i)=>setTimeout(()=>{const w=proOn;proOn=true;meme(k);proOn=w;},400+i*2600));proOn=was;}
       else if(b.dataset.sound){soundOn=b.dataset.sound==='1';try{localStorage.setItem('mehfilSound',soundOn?'1':'0');}catch(err){}draw();}
       else if(b.dataset.photo)$('photoIn').click();
       else if(b.dataset.cancel)finish();
