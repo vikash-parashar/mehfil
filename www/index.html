@@ -416,6 +416,34 @@ const SFX={
 };
 document.addEventListener('click',e=>{if(e.target.closest('button'))SFX.tap();});
 
+/* ---------- प्रो पैक: हर मौके की अलग मीम आवाज़ ----------
+   हर मौके के लिए sounds/pro/<नाम>.mp3 फ़ाइल हो तो वही बजती है; न हो तो नीचे की बनाई हुई आवाज़ बजती है। */
+let proOn=false;try{proOn=localStorage.getItem('mehfilPro')==='1';}catch(e){}
+const slide=(f1,f2,dur,vol,when,type)=>{const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(when||0);o.type=type||'sawtooth';
+  o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur);};
+const MEME={
+  tomato:()=>{noise(.16,420,.5,.8);slide(300,70,.22,.2,0,'sine');},                              // गीला छपाक
+  chappal:()=>{noise(.05,2400,.8,.9);noise(.07,700,.6,.7,.02);noise(.05,2400,.8,.7,.16);},        // चटाक-चटाक
+  egg:()=>{noise(.03,5000,2,.6);noise(.14,600,.5,.6,.03);},                                       // कड़क, फिर छप
+  flower:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,.22,.09,i*.07));},                        // मीठी घंटियाँ
+  laugh:()=>{for(let i=0;i<6;i++)slide(520-i*18,380-i*18,.09,.12,i*.11,'square');},               // हा-हा-हा
+  cut:()=>{[392,370,311].forEach((f,i)=>slide(f,f*.97,i===2?.6:.22,.16,i*.24));},                 // तान-तान-ताsन
+  minus:()=>{[311,293,277,247].forEach((f,i)=>slide(f,f*(i===3?.8:.96),i===3?.7:.3,.16,i*.32));}, // वा-वा-वा-वाss
+  deal:()=>{slide(300,1400,.16,.07,0,'sine');noise(.09,1800,.8,.4);},                             // सर्र
+  wait:()=>{for(let k=0;k<16;k++)noise(.05,110+k*4,.9,.9,k*.045);                              // खर्राटा: खर्रर्र…
+    [0,1,2,3,4].forEach(k=>slide(1150-k*70,820-k*60,.11,.1,.85+k*.14,'sine'));}           // …फिर सीटी: पि-पि-पि-पि-पि
+};
+const memeFile={};
+function meme(ev){                               // सही लौटाए तो साधारण आवाज़ नहीं बजेगी
+  if(!proOn||!soundOn||!MEME[ev])return false;
+  if(memeFile[ev]===undefined){const a=new Audio('sounds/pro/'+ev+'.mp3');a.preload='auto';memeFile[ev]=null;
+    a.addEventListener('canplaythrough',()=>{memeFile[ev]=a;},{once:true});a.addEventListener('error',()=>{memeFile[ev]=null;},{once:true});}
+  const f=memeFile[ev];
+  if(f){try{f.currentTime=0;f.play();}catch(e){MEME[ev]();}}else MEME[ev]();
+  return true;
+}
+const TOSSEV={'🍅':'tomato','🩴':'chappal','🥚':'egg','💐':'flower','😂':'laugh'};
+
 /* ---------- shuffle + deal animation ---------- */
 const NB=12;$('deck').innerHTML='<div class="back"></div>'.repeat(NB);
 async function shuffleAnim(){
@@ -445,7 +473,7 @@ async function flyPacket(p,n){
     f.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${(k-1)*14+(p%2?90:0)}deg) scale(${p?.5:.9})`,opacity:.9}],
       {duration:230,delay:k*28,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).onfinish=()=>f.remove();
   }
-  SFX.deal();await sleep(190);
+  if(!(p===0&&meme('deal')))SFX.deal();await sleep(190);
 }
 async function dealPacket(deck,first,n){
   say((dealer?NAMES[dealer]+' बाँट रहा है':'आप बाँट रहे हो')+': '+n+'-'+n+' पत्ते');
@@ -513,11 +541,12 @@ async function playRound(){
       const lead=trick.length?trick[0].c.s:null;let c;
       if(p===0){
         say('आपकी चाल');
-        const tm=setInterval(aiMasti,4200);          // आप सोच रहे हो तब तक बाकी मस्ती करते हैं
+        const tm=setInterval(aiMasti,4200),tw=setInterval(()=>{if(meme('wait'))bubble(0,'😴 सो गया के?');},8000);          // आप सोच रहे हो तब तक बाकी मस्ती करते हैं
         c=await new Promise(res=>{awaiting={legal:legalCards(hands[0],lead),res};renderHand();});
-        awaiting=null;clearInterval(tm);
+        awaiting=null;clearInterval(tm);clearInterval(tw);
       }else{say(NAMES[p]+' की चाल');await sleep(350);c=aiPlay(p);}
       hands[p].splice(hands[p].indexOf(c),1);trick.push({p,c});
+      if(lead&&lead!==trump&&c.s===trump)setTimeout(()=>meme('cut'),120);       // किसी ने पत्ता काट दिया
       renderHand();renderSeats();renderTrick();
     }
     const w=trickWinner(trick,trump);made[w]++;turn=-1;let note='';
@@ -542,7 +571,7 @@ async function playRound(){
     for(let i=1;i<=4;i++){const p=(dealer+i)%4;if(lt<0||p%2===lt){dealer=p;break;}}
     return v==='x';
   }
-  const pts=bids.map((b,p)=>roundPoints(b,made[p]));SFX[pts[0]>=0?'win':'lose']();
+  const pts=bids.map((b,p)=>roundPoints(b,made[p]));if(!(pts.some(x=>x<0)&&meme('minus')))SFX[pts[0]>=0?'win':'lose']();
   pts.forEach((x,p)=>scores[p]+=x);history.push({bids:bids.slice(),made:made.slice(),pts});
   renderSeats();
   const tri=mode==='solo'&&pts.filter(x=>x<0).length===3;      // तीन को एक साथ माइनस, बाजी वहीं खत्म
@@ -590,7 +619,7 @@ function toss(from,to,em){
   f.style.left=(a.left+a.width/2-16)+'px';f.style.top=(a.top+a.height/2-16)+'px';
   document.body.appendChild(f);f.getBoundingClientRect();
   f.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) rotate(540deg)`;
-  setTimeout(()=>{SFX.splat();f.classList.add('splat');t.classList.add('hit');setTimeout(()=>{f.remove();t.classList.remove('hit');},520);},reduced?30:560);
+  setTimeout(()=>{if(!meme(TOSSEV[em]))SFX.splat();f.classList.add('splat');t.classList.add('hit');setTimeout(()=>{f.remove();t.classList.remove('hit');},520);},reduced?30:560);
 }
 function bubble(p,text){
   const r=seatEl(p).getBoundingClientRect(),b=document.createElement('div');b.className='bubble';b.textContent=text;
@@ -670,6 +699,7 @@ function openSettings(first){
       <button type="button" data-photo="1" aria-pressed="${!!st.photo}"><span class="av">${st.photo?`<img src="${st.photo}" alt="">`:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2b6a62"/><path d="M50 30v40M30 50h40" stroke="#f6efdc" stroke-width="8" stroke-linecap="round"/></svg>'}</span>अपनी फोटो</button></div>
       <div class="field">मेज़ का रूप<div class="swatches">${TABLES.map(t=>`<button type="button" data-table="${t[0]}" aria-pressed="${tableKey===t[0]}">${t[1]}</button>`).join('')}</div></div>
       <div class="field">आवाज़<div class="swatches"><button type="button" data-sound="1" aria-pressed="${soundOn}">चालू</button><button type="button" data-sound="0" aria-pressed="${!soundOn}">बंद</button></div></div>
+      <div class="field">प्रो पैक (मीम आवाज़ें) <small>अभी आज़माने के लिए खुला है, असली ऐप में खरीदने पर खुलेगा</small><div class="swatches"><button type="button" data-pro="1" aria-pressed="${proOn}">चालू</button><button type="button" data-pro="0" aria-pressed="${!proOn}">बंद</button><button type="button" data-try="1">सुनो</button></div></div>
       <input type="file" id="photoIn" accept="image/*" hidden>
       <div class="btns"><button class="btn" data-save="1" type="button">सेव करो</button>${first?'':'<button class="btn alt" data-cancel="1" type="button">बंद करो</button>'}</div>`;
       $('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image(),u=URL.createObjectURL(f);
@@ -681,6 +711,8 @@ function openSettings(first){
     $('panel2').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.name=$('pname')?$('pname').value:st.name;
       if(b.dataset.av){st.av=b.dataset.av;st.photo='';draw();}
       else if(b.dataset.table){setTable(b.dataset.table);draw();}
+      else if(b.dataset.pro){proOn=b.dataset.pro==='1';try{localStorage.setItem('mehfilPro',proOn?'1':'0');}catch(err){}draw();}
+      else if(b.dataset.try){const was=proOn;proOn=true;Object.keys(MEME).forEach((k,i)=>setTimeout(()=>{const w=proOn;proOn=true;meme(k);proOn=w;},i*1700));proOn=was;}
       else if(b.dataset.sound){soundOn=b.dataset.sound==='1';try{localStorage.setItem('mehfilSound',soundOn?'1':'0');}catch(err){}draw();}
       else if(b.dataset.photo)$('photoIn').click();
       else if(b.dataset.cancel)finish();
