@@ -252,38 +252,115 @@ td:first-child,th:first-child{text-align:left}
 .neg{color:#ff8c82;font-weight:800}.pos{color:var(--sarson);font-weight:800}
 .scroll{max-height:42vh;overflow:auto}
 @media (prefers-reduced-motion:reduce){.deck.shuf .back,.slot .card{animation:none}.fly{transition:none}}
+
+/* ===== अनुभव की परत: साफ़ हेडर, बड़े छूने लायक बटन, पढ़ने लायक अंक, चाल का साफ़ संकेत ===== */
+.bar{flex-wrap:nowrap;gap:8px}
+.ibtn{display:inline-flex;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-weight:600;font-size:13px}
+.ibtn svg{width:20px;height:20px;color:var(--sarson);flex:none}
+.ibtn{justify-content:center}
+.avw .bk{background:#7a1a22}
+.ibtn:active{background:rgba(233,184,36,.2);border-color:var(--sarson)}
+.plaque{position:absolute;top:8px;z-index:3;display:flex;flex-direction:column;align-items:center;min-width:46px;padding:3px 8px 4px;border-radius:10px;background:rgba(6,20,19,.62);border:1px solid rgba(233,184,36,.45);line-height:1}
+.plaque.tl{left:8px}.plaque.tr{right:8px}
+.plaque small{font-size:10px;letter-spacing:.06em;color:var(--mute);font-weight:600}
+.plaque b{font-size:22px;color:#fffaf0;font-variant-numeric:tabular-nums}
+.plaque .red{color:#ff8c82}
+.toast{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;max-width:calc(100% - 24px);padding:4px 14px;border-radius:999px;background:rgba(6,20,19,.72);color:var(--sarson);font-weight:600;font-size:14px;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.seat{background:none;border:0;font:inherit;color:#e6dfcd;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;border-radius:14px;min-width:0;-webkit-tap-highlight-color:transparent}
+.seat:active{background:rgba(255,255,255,.08)}
+#s2{flex-direction:row;gap:8px}
+.avw{position:relative;display:block;flex:none}
+.avw .av{display:block;width:48px;height:48px}
+.avw .bk{position:absolute;right:-9px;bottom:-4px;width:20px;height:26px;border-radius:4px;border-width:1.5px;font-size:11px;display:grid;place-items:center;color:var(--paper);font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.who{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+#s2 .who{align-items:flex-start}
+.seat .nm{font-size:14px;font-weight:800;color:#fffaf0;text-shadow:0 1px 2px rgba(0,0,0,.6);max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat{display:inline-flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}
+.tally{display:inline-flex;align-items:baseline;gap:1px;padding:1px 9px;border-radius:999px;background:rgba(6,20,19,.6);border:1px solid rgba(255,255,255,.14);font-variant-numeric:tabular-nums}
+.tally b{font-size:16px;color:#fffaf0;font-weight:800}
+.tally i{font-style:normal;font-size:12px;color:var(--mute)}
+.tally.ok{border-color:var(--sarson)}.tally.ok b{color:var(--sarson)}
+.tot{color:#e6dfcd;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.kaat{font-size:11px;padding:0 6px;border-radius:999px;background:var(--sarson);color:var(--ink)!important;font-weight:800}
+.seat.turn{background:none;box-shadow:none}
+.seat.turn .av,.meinfo.turn .av{box-shadow:0 0 0 3px var(--sarson),0 0 0 7px rgba(233,184,36,.28);animation:turn 1.1s ease-in-out infinite}
+@keyframes turn{50%{box-shadow:0 0 0 3px var(--sarson),0 0 0 11px rgba(233,184,36,0)}}
+.me{display:flex;flex-direction:column;gap:6px;min-width:0}
+.meinfo{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:nowrap}
+.meinfo .av{width:40px;height:40px}
+.meinfo .who{flex-direction:row;gap:10px;align-items:center}
+.meinfo b{font-size:15px;color:#fffaf0}
+.hand .card{margin-left:min(4px,calc((100% - var(--n,13)*var(--cw) - var(--gaps,0)*9px)/var(--g)))}
+.hand .card[data-gap]{margin-left:calc(min(4px,(100% - var(--n,13)*var(--cw) - var(--gaps,0)*9px)/var(--g)) + 9px)}
+.hand.pick .card:not(:disabled){box-shadow:0 0 0 2px var(--sarson),0 6px 12px rgba(0,0,0,.45)}
+.hand.pick .card:disabled{filter:brightness(.55) saturate(.7)}
+.tossmenu{position:absolute;z-index:15;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:14px;background:#0e2b29;border:1px solid var(--sarson);box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.tossmenu button{width:56px;min-height:52px;border-radius:10px;border:0;background:rgba(255,255,255,.06);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px}
+.tossmenu button span{font-size:22px;line-height:1.1}
+.tossmenu button small{font-size:10px;color:var(--mute);white-space:nowrap}
+.tossmenu button:active{background:rgba(233,184,36,.25)}
+.btn{min-height:48px;font-size:16px}
+.btn.num{min-width:48px;padding:0;background:rgba(255,255,255,.07);color:#fffaf0;border:1px solid var(--line);box-shadow:none;font-variant-numeric:tabular-nums}
+.btn.num:active{background:var(--sarson);color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 14px;min-height:56px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text)}
+.opt b{font-size:17px;color:var(--sarson)}
+.opt span{font-size:13px;color:var(--mute)}
+.opt:active{border-color:var(--sarson);background:rgba(233,184,36,.14)}
+.swatches button{min-height:40px}
+.field small{color:var(--mute);font-size:11px}
+@media (max-width:480px){.ibtn span{display:none}.ibtn{padding:0}.avw .av{width:42px;height:42px}.seat .nm{max-width:70px}.tot{display:none}}
+@media (orientation:landscape) and (max-height:560px){
+  :root{--cw:clamp(38px,14.5vh,68px)}
+  .bar h1{font-size:18px}
+  .ibtn{min-height:36px;min-width:40px;padding:0 10px}
+  .table{grid-template:"l t r" auto "l c r" minmax(0,1fr) / minmax(110px,1fr) minmax(0,2.2fr) minmax(110px,1fr);padding:4px 10px}
+  .avw .av{width:40px;height:40px}
+  .center{min-height:calc(var(--ch)*2.06)}
+  .plaque{top:6px;padding:2px 7px 3px}.plaque b{font-size:19px}
+  .toast{bottom:4px;font-size:13px;padding:2px 12px}
+  .me{display:flex;flex-direction:row;align-items:flex-end;gap:10px}
+  .meinfo{flex:none;flex-direction:column;gap:3px;width:96px;padding-bottom:6px}
+  .meinfo .who{flex-direction:column;gap:2px}
+  .meinfo .av{width:38px;height:38px}
+  .hand{flex:1;min-height:calc(var(--ch) + 10px)}
+  .btn{min-height:42px}
+  .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .opt{min-height:0}
+  .ov{inset:0 0 calc(var(--ch) + 14px) 0}
+}
+@media (prefers-reduced-motion:reduce){.seat.turn .av,.meinfo.turn .av{animation:none}}
 </style>
 
 <div class="app">
   <div>
     <div class="bar">
       <div class="brand"><span id="logo"></span><h1>महफ़िल</h1></div>
-      <span class="chip">तरफ <b id="trumpChip">♠ हुक्म</b></span>
-      <span class="chip">बाजी <b id="targetChip">–</b></span>
-      <button class="ghost" id="deckBtn" type="button">पत्ते: सफ़ेद</button>
-      <button class="ghost" id="setBtn" type="button">सेटिंग</button>
-      <button class="ghost" id="scoreBtn" type="button">अंक देखें</button>
+      <button class="ibtn" id="scoreBtn" type="button" aria-label="अंक तालिका"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg><span>अंक</span></button>
+      <button class="ibtn" id="setBtn" type="button" aria-label="सेटिंग"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>सेटिंग</span></button>
     </div>
     <div class="dari" style="margin-top:8px"></div>
   </div>
 
   <main class="table" id="table">
-    <div class="seat" id="s2"><div class="av" id="av2"></div><div><div class="nm">–</div><div id="st2">–</div></div><div class="bk" id="bk2">0</div></div>
-    <div class="seat" id="s3"><div class="av" id="av3"></div><div class="nm">–</div><div class="bk" id="bk3">0</div><div id="st3">–</div></div>
-    <div class="seat" id="s1"><div class="av" id="av1"></div><div class="nm">–</div><div class="bk" id="bk1">0</div><div id="st1">–</div></div>
+    <button class="seat" id="s2" type="button"><span class="avw"><span class="av" id="av2"></span><span class="bk" id="bk2">0</span></span><span class="who"><span class="nm">–</span><span class="stat" id="st2"></span></span></button>
+    <button class="seat" id="s3" type="button"><span class="avw"><span class="av" id="av3"></span><span class="bk" id="bk3">0</span></span><span class="who"><span class="nm">–</span><span class="stat" id="st3"></span></span></button>
+    <button class="seat" id="s1" type="button"><span class="avw"><span class="av" id="av1"></span><span class="bk" id="bk1">0</span></span><span class="who"><span class="nm">–</span><span class="stat" id="st1"></span></span></button>
     <div class="center" id="center">
       <div class="slot p0" id="sl0"></div><div class="slot p1" id="sl1"></div>
       <div class="slot p2" id="sl2"></div><div class="slot p3" id="sl3"></div>
       <div class="deck" id="deck" hidden></div>
     </div>
+    <div class="plaque tl" title="तरफ"><small>तरफ</small><b id="trumpChip">♠</b></div>
+    <div class="plaque tr" title="बाजी"><small>बाजी</small><b id="targetChip">–</b></div>
+    <div id="status" class="toast" aria-live="polite"></div>
+    <div class="tossmenu" id="tossMenu" hidden role="menu" aria-label="क्या फेंकना है"></div>
     <div class="ov" id="ov" hidden><div class="panel" id="panel"></div></div>
     <div class="ov" id="ov2" hidden><div class="panel" id="panel2"></div></div>
   </main>
 
   <div class="me">
-    <div id="status" aria-live="polite"></div>
-    <div class="meinfo" id="meinfo"><span class="av" id="av0"></span><b id="nm0">आप</b><span id="st0">–</span></div>
-    <div class="tray" id="tray"></div>
+    <div class="meinfo" id="meinfo"><span class="av" id="av0"></span><span class="who"><b id="nm0">आप</b><span class="stat" id="st0"></span></span></div>
     <div class="hand" id="hand"></div>
   </div>
 </div>
@@ -370,17 +447,21 @@ function renderHand(){
   const legal=awaiting?new Set(awaiting.legal.map(c=>c.id)):null;
   el.style.setProperty('--n',h.length||1);el.style.setProperty('--g',Math.max(1,h.length-1));
   el.classList.toggle('pick',!!legal);
-  el.innerHTML=h.map(c=>cardHTML(c,'button',`type="button" data-id="${c.id}" ${legal&&legal.has(c.id)?'':'disabled'}`)).join('');
+  let gaps=0;                                    // रंग बदलने पर थोड़ी जगह, ताकि हाथ एक नज़र में पढ़ा जाए
+  el.innerHTML=h.map((c,i)=>{const g=i&&h[i-1].s!==c.s;if(g)gaps++;return cardHTML(c,'button',`type="button" data-id="${c.id}" ${g?'data-gap="1" ':''}${legal&&legal.has(c.id)?'':'disabled'}`);}).join('');
+  el.style.setProperty('--gaps',gaps);
 }
 function renderSeats(){
   for(let p=0;p<4;p++){
     const b=bids&&bids[p]!=null?bids[p]:'–',m=made?made[p]:0;
     const k=caller===p?' <span class="kaat">काट</span>':'';
-    $('st'+p).innerHTML=mode==='team'?`${p%2?'उनकी':'आपकी'} जोड़ी · हाथ <b>${th[p%2]}</b>${k}`:`बोली ${b} · बने ${m} · कुल <b>${scores?scores[p]:0}</b>${k}`;
+    // बड़ा अंक = बने / बोली; साथ में कुल
+    $('st'+p).innerHTML=mode==='team'?`<span class="tally${p%2?'':' us'}"><b>${th[p%2]}</b><i>हाथ</i></span>${k}`
+      :`<span class="tally${bids&&bids[p]!=null&&m>=bids[p]?' ok':''}"><b>${m}</b><i>/${b}</i></span><span class="tot">कुल ${scores?scores[p]:0}</span>${k}`;
     if(p){$('bk'+p).textContent=hands?hands[p].length:0;$('s'+p).classList.toggle('turn',turn===p);}
     else $('meinfo').classList.toggle('turn',turn===0);
   }
-  $('trumpChip').innerHTML=`<span class="${isRed(trump)?'red':''}">${SYM[trump||'S']}</span> ${SNAME[trump||'S']}`;
+  $('trumpChip').innerHTML=`<span class="${isRed(trump)?'red':''}">${SYM[trump||'S']}</span>`;$('trumpChip').parentNode.title='तरफ: '+SNAME[trump||'S'];
   $('targetChip').textContent=mode==='team'?'–':target;
 }
 function renderTrick(winner){
@@ -393,7 +474,7 @@ function renderTrick(winner){
     el.classList.toggle('win',winner===p);el.style.zIndex=t?trick.indexOf(t)+1:0;
   }
 }
-function say(t){$('status').textContent=t;}
+function say(t){const e=$('status');e.textContent=t;e.hidden=!t;}
 function panel(html){$('panel').innerHTML=html;$('ov').hidden=false;const b=$('panel').querySelector('button');if(b)b.focus({preventScroll:true});}
 function closePanel(){$('ov').hidden=true;$('panel').innerHTML='';}
 function choose(html){                              // show a panel, resolve with the clicked button's data-v
@@ -540,7 +621,7 @@ async function playRound(){
     if(mode==='team')break;          // जोड़ी वाले खेल में हाथों की बोली नहीं होती
     const p=(first+i)%4,min=p===caller?5:1;turn=p;renderSeats();
     if(p===0){
-      let b='';for(let n=min;n<=13;n++)b+=`<button class="btn" data-v="${n}" type="button">${n}</button>`;
+      let b='';for(let n=min;n<=13;n++)b+=`<button class="btn num" data-v="${n}" type="button">${n}</button>`;
       bids[0]=+await choose(`<h2>कितने हाथ बनाओगे?</h2><p>तरफ ${SYM[trump]} ${SNAME[trump]} है।${caller===0?' काट आपकी है, कम से कम 5।':''}</p><div class="btns">${b}</div>`);
     }else{await sleep(300);bids[p]=aiBid(hands[p],trump,min);}
     say(`${NAMES[p]} ने ${bids[p]} हाथ बोले`);renderSeats();await sleep(300);
@@ -557,7 +638,7 @@ async function playRound(){
         say('आपकी चाल');
         const tm=setInterval(aiMasti,4200),tw=setInterval(()=>{if(meme('wait'))bubble(0,'😴 सो गया के?');},8000);          // आप सोच रहे हो तब तक बाकी मस्ती करते हैं
         c=await new Promise(res=>{awaiting={legal:legalCards(hands[0],lead),res};renderHand();});
-        awaiting=null;clearInterval(tm);clearInterval(tw);
+        awaiting=null;clearInterval(tm);clearInterval(tw);if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}
       }else{say(NAMES[p]+' की चाल');await sleep(350);c=aiPlay(p);}
       hands[p].splice(hands[p].indexOf(c),1);trick.push({p,c});
       if(lead&&lead!==trump&&c.s===trump)setTimeout(()=>meme('cut'),120);       // किसी ने पत्ता काट दिया
@@ -608,7 +689,7 @@ async function main(){
     scores=[0,0,0,0];history=[];hands=null;bids=null;made=null;trump='S';caller=-1;renderSeats();renderHand();say('');
     if(!greeted){greeted=true;await playIntro();}
     if(!prof.saved)await openSettings(true);
-    mode=await choose(`<h2>कौन सा खेल?</h2><p>माइनस में हुक्म ही तरफ रहती है। काट बोल में तरफ बोली जाती है।</p><div class="btns"><button class="btn" data-v="minus" type="button">माइनस (हुक्म तरफ)</button><button class="btn" data-v="solo" type="button">काट बोल (अकेले-अकेले)</button><button class="btn" data-v="team" type="button">काट बोल (जोड़ी)</button></div>`);
+    mode=await choose(`<h2>कौन सा खेल?</h2><p>माइनस में हुक्म ही तरफ रहती है। काट बोल में तरफ बोली जाती है।</p><div class="opts"><button class="opt" data-v="minus" type="button"><b>माइनस</b><span>हुक्म हमेशा तरफ। जितने बोले उतने बनाओ।</span></button><button class="opt" data-v="solo" type="button"><b>काट बोल · अकेले</b><span>तरफ बोलो, फिर कम से कम 5 हाथ।</span></button><button class="opt" data-v="team" type="button"><b>काट बोल · जोड़ी</b><span>दो-दो की टीम। 13 में से 7 हाथ।</span></button></div>`);
     tWins=[0,0];tBaazi=[0,0];th=[0,0];renderSeats();
     for(;;){
       const who=await choose(`<h2>किसके साथ खेलना है?</h2><div class="btns"><button class="btn" data-v="c" type="button">कंप्यूटर के साथ</button><button class="btn alt" data-v="f" type="button">दोस्तों के साथ</button></div>`);
@@ -624,7 +705,6 @@ async function main(){
 
 /* ---------- देसी मस्ती: टमाटर, चप्पल वगैरह ---------- */
 const TOSS=['🍅','🔫','💣','🩴','🌹','🥚','🖤'],TAUNT=['चाल दे भाई!','सो गया के?','रै जल्दी कर!','पत्ता गेर दे!','घणा मत सोच!'];
-let armed='🍅';
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const seatEl=p=>p?$('s'+p):$('meinfo');
 function toss(from,to,em){
@@ -650,11 +730,17 @@ function aiMasti(){
   const f=1+Math.floor(Math.random()*3);let t=Math.floor(Math.random()*4);if(t===f)t=0;
   toss(f,t,pick(['🍅','🩴','🥚','🌹']));if(t===0)bubble(f,pick(TAUNT));
 }
-$('tray').innerHTML='<span>चुनो, फिर खिलाड़ी पर टैप करो:</span>'+TOSS.map(e=>`<button type="button" data-e="${e}" aria-pressed="${e===armed}" aria-label="${THROW[e].n} चुनो" title="${THROW[e].n}">${e}</button>`).join('');
-$('tray').addEventListener('click',e=>{const b=e.target.closest('button[data-e]');if(!b)return;armed=b.dataset.e;
-  $('tray').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
-[1,2,3].forEach(p=>$('s'+p).addEventListener('click',()=>{toss(0,p,armed);
-  if(Math.random()<.5)setTimeout(()=>{toss(p,0,pick(['🍅','🩴','🥚','🖤']));bubble(p,pick(['ठहर जा!','ले तू भी!','रै के करै सै!']));},900);}));
+const tm=$('tossMenu');let tossTo=0;
+tm.innerHTML=TOSS.map(e=>`<button type="button" role="menuitem" data-e="${e}" aria-label="${THROW[e].n}"><span>${e}</span><small>${THROW[e].n}</small></button>`).join('');
+function closeToss(){tm.hidden=true;}
+[1,2,3].forEach(p=>$('s'+p).addEventListener('click',e=>{e.stopPropagation();
+  if(!tm.hidden&&tossTo===p){closeToss();return;}
+  tossTo=p;tm.hidden=false;const r=$('s'+p).getBoundingClientRect(),t=$('table').getBoundingClientRect(),w=tm.offsetWidth,h=tm.offsetHeight;
+  tm.style.left=Math.max(6,Math.min(t.width-w-6,r.left-t.left+r.width/2-w/2))+'px';
+  tm.style.top=Math.max(6,Math.min(t.height-h-6,p===2?r.bottom-t.top+6:r.top-t.top+r.height/2-h/2))+'px';}));
+tm.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button[data-e]');if(!b)return;const p=tossTo;closeToss();toss(0,p,b.dataset.e);
+  if(Math.random()<.5)setTimeout(()=>{toss(p,0,pick(['🍅','🩴','🥚','🖤']));bubble(p,pick(['ठहर जा!','ले तू भी!','रै के करै सै!']));},900);});
+document.addEventListener('click',closeToss);
 
 $('hand').addEventListener('click',e=>{
   const b=e.target.closest('button[data-id]');if(!b||!awaiting)return;
@@ -670,10 +756,9 @@ $('scoreBtn').addEventListener('click',()=>{
 $('ov2').addEventListener('click',e=>{if(lockOv2)return;if(e.target.id==='closeScore'||e.target===$('ov2'))$('ov2').hidden=true;});
 
 const DECKS=[['white','सफ़ेद'],['gold','गोल्डन'],['night','काले'],['neel','नीले']];let deckI=0;
-function setDeck(i){deckI=i%DECKS.length;document.body.dataset.deck=DECKS[deckI][0];$('deckBtn').textContent='पत्ते: '+DECKS[deckI][1];
+function setDeck(i){deckI=i%DECKS.length;document.body.dataset.deck=DECKS[deckI][0];
   try{localStorage.setItem('tashDeck',deckI);}catch(e){}}
 try{setDeck(+localStorage.getItem('tashDeck')||0);}catch(e){setDeck(0);}
-$('deckBtn').addEventListener('click',()=>setDeck(deckI+1));
 
 /* ---------- ब्रांड निशान, देसी अवतार और खिलाड़ी की सेटिंग ---------- */
 const LOGO='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="rotate(-7 50 50)"><rect x="21" y="9" width="58" height="82" rx="9" fill="#f6efdc" stroke="#cdbf9b" stroke-width="1.5"/><path d="M50 36c-9 10-21 16-21 28c0 7 5 12 12 12c3 0 6-1 8-4c-1 6-3 9-6 12h14c-3-3-5-6-6-12c2 3 5 4 8 4c7 0 12-5 12-12c0-12-12-18-21-28z" fill="#1b1b1f"/><path d="M31 44c-4-15 6-24 19-24s23 9 19 24c-10-7-28-7-38 0z" fill="#bf2f27"/><path d="M35 36c9-6 21-6 30 0M39 28c7-4 15-4 22 0" stroke="#e9b824" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M68 36c6 3 8 11 6 20l-6-3z" fill="#bf2f27"/></g></svg>';
@@ -718,6 +803,7 @@ function openSettings(first){
       <div class="avgrid">${Object.keys(AV).map(k=>`<button type="button" data-av="${k}" aria-pressed="${!st.photo&&st.av===k}"><span class="av">${AV[k].svg}</span>${AV[k].n}</button>`).join('')}
       <button type="button" data-photo="1" aria-pressed="${!!st.photo}"><span class="av">${st.photo?`<img src="${st.photo}" alt="">`:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#2b6a62"/><path d="M50 30v40M30 50h40" stroke="#f6efdc" stroke-width="8" stroke-linecap="round"/></svg>'}</span>अपनी फोटो</button></div>
       <div class="field">मेज़ का रूप<div class="swatches">${TABLES.map(t=>`<button type="button" data-table="${t[0]}" aria-pressed="${tableKey===t[0]}">${t[1]}</button>`).join('')}</div></div>
+      <div class="field">पत्तों का रूप<div class="swatches">${DECKS.map((d,i)=>`<button type="button" data-deck="${i}" aria-pressed="${deckI===i}">${d[1]}</button>`).join('')}</div></div>
       <div class="field">आवाज़<div class="swatches"><button type="button" data-sound="1" aria-pressed="${soundOn}">चालू</button><button type="button" data-sound="0" aria-pressed="${!soundOn}">बंद</button></div></div>
       <div class="field">प्रो पैक (मीम आवाज़ें) <small>अभी आज़माने के लिए खुला है, असली ऐप में खरीदने पर खुलेगा</small><div class="swatches"><button type="button" data-pro="1" aria-pressed="${proOn}">चालू</button><button type="button" data-pro="0" aria-pressed="${!proOn}">बंद</button><button type="button" data-try="1">सुनो</button></div></div>
       <input type="file" id="photoIn" accept="image/*" hidden>
@@ -731,6 +817,7 @@ function openSettings(first){
     $('panel2').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.name=$('pname')?$('pname').value:st.name;
       if(b.dataset.av){st.av=b.dataset.av;st.photo='';draw();}
       else if(b.dataset.table){setTable(b.dataset.table);draw();}
+      else if(b.dataset.deck){setDeck(+b.dataset.deck);draw();}
       else if(b.dataset.pro){proOn=b.dataset.pro==='1';if(proOn)Object.keys(MEME).forEach(memeLoad);try{localStorage.setItem('mehfilPro',proOn?'1':'0');}catch(err){}draw();}
       else if(b.dataset.try){const was=proOn;proOn=true;Object.keys(MEME).forEach(memeLoad);Object.keys(MEME).forEach((k,i)=>setTimeout(()=>{const w=proOn;proOn=true;meme(k);proOn=w;},400+i*2600));proOn=was;}
       else if(b.dataset.sound){soundOn=b.dataset.sound==='1';try{localStorage.setItem('mehfilSound',soundOn?'1':'0');}catch(err){}draw();}

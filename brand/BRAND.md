@@ -34,3 +34,11 @@ The Android app is locked to landscape. On open, four villagers walk in from fou
 Five table looks, chosen in Settings: baithak (felt with wooden rim), dari, charpai (jute weave), chaupal (mud floor), shahi (maroon and gold).
 Shuffle is a two-pass riffle; cards are dealt in 5-4-4 packets from the dealer; played cards fly from the player to the centre and the won hand slides to the winner.
 All sounds are synthesised in code (no audio files): riffle, deal, card slap, sweep, win/lose, tap. Sound can be turned off in Settings.
+
+## UX pass (Dec 2026)
+- Header carries only the brand and two labelled icon buttons (scores, settings); trump and target sit as plaques in the table corners.
+- Touch targets are at least 44px (36px in short landscape); bid numbers are neutral chips, gold is kept for the primary action.
+- Each seat shows one readable badge: made/bid, plus total; the active player has a pulsing gold ring.
+- Throwing: tap a player, pick from a labelled menu (no mode to remember).
+- Hand: small gap between suits; playable cards lift with a gold outline, others dim.
+- Deck and table looks, sound and Pro live in Settings.
